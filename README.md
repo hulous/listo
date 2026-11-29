@@ -4,7 +4,7 @@ Listo is a Ruby on Rails application.
 
 ## Requirements
 
-- Ruby 4.0.2
+- Ruby 3.4.13
 - Bundler
 - Docker and Docker Compose
 
