@@ -8,8 +8,7 @@ Listo is a Ruby on Rails application.
 - Bundler
 - Docker and Docker Compose
 
-The application uses PostgreSQL in development. Docker is the recommended way
-to run the application and its database locally.
+The application uses PostgreSQL in development. Docker is the recommended way to run the application and its database locally.
 
 ## Development with Docker
 
@@ -26,8 +25,7 @@ make build
 make up
 ```
 
-The Rails application is available at [http://localhost:3001](http://localhost:3001).
-PostgreSQL is exposed on port `5434` for connections from the host.
+The Rails application is available at [http://localhost:3001](http://localhost:3001). PostgreSQL is exposed on port `5434` for connections from the host.
 
 The web container automatically runs `db:prepare` when the Rails server starts.
 To follow its logs:
@@ -42,9 +40,7 @@ Stop the services with:
 make down
 ```
 
-The PostgreSQL data and installed gems are stored in Docker volumes. To remove
-the containers while preserving the volumes, run `make down`. To remove
-volumes as well, use:
+The PostgreSQL data and installed gems are stored in Docker volumes. To remove the containers while preserving the volumes, run `make down`. To remove volumes as well, use:
 
 ```bash
 docker compose down --volumes
@@ -63,7 +59,7 @@ docker compose down --volumes
 | `make init_db` | Drop, create, and migrate the database |
 | `make bash` | Open a shell in the web container |
 | `make console` | Open a Rails console |
-| `make tests` | Run the Rails test suite |
+| `make tests` | Run the RSpec test suite in Docker |
 
 Run `make help` to display the available targets.
 
@@ -77,16 +73,14 @@ bin/rails db:prepare
 bin/dev
 ```
 
-The local Rails server uses the default PostgreSQL connection settings from
-`config/database.yml`. Set `DATABASE_HOST`, `DATABASE_USER`, and
-`DATABASE_PASSWORD` when your local PostgreSQL setup requires them.
+The local Rails server uses the default PostgreSQL connection settings from `config/database.yml`. Set `DATABASE_HOST`, `DATABASE_USER`, and `DATABASE_PASSWORD` when your local PostgreSQL setup requires them.
 
 ## Testing
 
-Run the test suite locally:
+Run the RSpec suite locally:
 
 ```bash
-bin/rails test
+bundle exec rspec
 ```
 
 Or run it in Docker:
@@ -97,10 +91,6 @@ make tests
 
 ## Production and deployment
 
-The main [Dockerfile](Dockerfile) is the production image used by Kamal. It is
-separate from [Dockerfile.dev](Dockerfile.dev), which is used by the local
-Docker Compose development setup.
+The main [Dockerfile](Dockerfile) is the production image used by Kamal. It is separate from [Dockerfile.dev](Dockerfile.dev), which is used by the local Docker Compose development setup.
 
-Configure the production database password with `LISTO_DATABASE_PASSWORD` and
-provide the Rails master key through the deployment environment. Do not commit
-`.env.local`, `config/master.key`, or other credentials.
+Configure the production database password with `LISTO_DATABASE_PASSWORD` and provide the Rails master key through the deployment environment. Do not commit `.env.local`, `config/master.key`, or other credentials.
