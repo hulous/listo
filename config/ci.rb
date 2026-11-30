@@ -11,5 +11,4 @@ CI.run do
 
   step "Tests: RSpec (models, policies, requests, system", "bin/rspec"
   step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant"
-
 end
