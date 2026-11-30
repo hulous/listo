@@ -40,5 +40,10 @@ module Listo
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Generators create Rspec specs (and factory bot factories)
+    config.generators do |generator|
+      generator.test_framework :rspec, fixtures: false, view_specs: false, routing_specs: false
+    end
   end
 end
