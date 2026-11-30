@@ -54,6 +54,18 @@ group :development, :test do
 
   # RSpec testing framework for Rails
   gem "rspec-rails", require: false
+  gem "rails-controller-testing"
+
+  # Fixtures and factories for tests
+  gem "factory_bot_rails"
+  gem "ffaker"
+
+  # Feature and system testing
+  gem "capybara"
+  gem "selenium-webdriver"
+
+  # Code coverage analysis
+  gem "simplecov", require: false
 end
 
 group :development do
