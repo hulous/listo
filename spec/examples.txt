@@ -1,0 +1,6 @@
+example_id                           | status | run_time        |
+------------------------------------ | ------ | --------------- |
+./spec/requests/pages_spec.rb[1:1:1] | passed | 0.08859 seconds |
+./spec/requests/pages_spec.rb[1:2:1] | passed | 0.25883 seconds |
+./spec/system/home_spec.rb[1:1]      | passed | 2.8 seconds     |
+./spec/system/home_spec.rb[1:2]      | passed | 0.68386 seconds |
