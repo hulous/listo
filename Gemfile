@@ -61,7 +61,9 @@ group :development, :test do
   gem "ffaker"
 
   # Feature and system testing
-  gem "capybara"
+  ## TEMP: Chrome 158 fix (teamcapybara/capybara#2865), PR #2867 not yet released.
+  # Revert to `gem "capybara"` once a release includes it.
+  gem "capybara", github: "dpalmerlumint/capybara", ref: "17a4a92880abd4aa526a440a8e9c8e233629215e"
   gem "selenium-webdriver"
 
   # Code coverage analysis
