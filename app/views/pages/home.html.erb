@@ -1,6 +1,18 @@
 <% content_for(:title, t(".title")) %>
 
-<main class="welcome">
-  <h1><%= t(".heading") %></h1>
-  <p><%= t(".tagline") %></p>
+<main class="welcome" id="main-content">
+  <section class="welcome__hero" aria-labelledby="welcome-heading">
+    <p class="welcome__eyebrow"><%= t("app.name") %></p>
+    <h1 id="welcome-heading"><%= t(".heading") %></h1>
+    <p class="welcome__tagline"><%= t(".tagline") %></p>
+
+    <div class="welcome__actions">
+      <% if user_signed_in? %>
+        <%= link_to "Go to your account", edit_user_registration_path, class: "welcome__button welcome__button--primary" %>
+      <% else %>
+        <%= link_to "Get started", new_user_registration_path, class: "welcome__button welcome__button--primary" %>
+        <%= link_to "Sign in", new_user_session_path, class: "welcome__button welcome__button--secondary" %>
+      <% end %>
+    </div>
+  </section>
 </main>
