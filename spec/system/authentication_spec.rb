@@ -34,7 +34,7 @@ RSpec.describe "Authentication", type: :system do
     fill_in "Password", with: "incorrect"
     click_button "Log in"
 
-    expect(page).to have_text("Invalid Email or password.")
+    expect(page).to have_text("Invalid email or password.")
     expect(page).to have_link("Sign in")
   end
 
