@@ -21,6 +21,10 @@ class ListPolicy < ApplicationPolicy
     owner?
   end
 
+  def manage_tasks?
+    owner?
+  end
+
   class Scope < ApplicationPolicy::Scope
     def resolve
       scope.where(owner: user)
