@@ -13,7 +13,7 @@ class Task < ApplicationRecord
   validates :title, presence: true, length: { maximum: 200 }
   validates :notes, length: { maximum: 5_000 }
 
-  before_save :sync_completed_at, if: :will_save_change_to_complete?
+  before_save :sync_completed_at, if: :will_save_change_to_completed?
 
   scope :incomplete, -> { where(completed: false) }
   scope :done, -> { where(completed: true) }
