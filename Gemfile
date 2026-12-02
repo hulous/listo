@@ -58,6 +58,7 @@ group :development, :test do
 
   # RSpec testing framework for Rails
   gem "rspec-rails", require: false
+  gem "shoulda-matchers", require: false
   gem "rails-controller-testing"
 
   # Fixtures and factories for tests

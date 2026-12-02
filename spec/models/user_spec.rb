@@ -3,6 +3,12 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
   subject(:user) { build(:user) }
 
+  describe "database" do
+    it { is_expected.to have_db_column(:email).of_type(:string).with_options(null: false, default: "") }
+    it { is_expected.to have_db_column(:encrypted_password).of_type(:string).with_options(null: false, default: "") }
+    it { is_expected.to have_db_index(:email).unique }
+  end
+
   describe "Devise modules" do
     it "supports the authentication features used by the application" do
       expect(described_class.devise_modules).to include(
@@ -16,15 +22,7 @@ RSpec.describe User, type: :model do
   end
 
   describe "associations" do
-    it "has many owned lists" do
-      association = described_class.reflect_on_association(:owned_lists)
-
-      expect(association.macro).to eq(:has_many)
-      expect(association.class_name).to eq("List")
-      expect(association.foreign_key).to eq("owner_id")
-      expect(association.inverse_of.name).to eq(:owner)
-      expect(association.options[:dependent]).to eq(:destroy)
-    end
+    it { is_expected.to have_many(:owned_lists).class_name("List").with_foreign_key("owner_id").inverse_of(:owner).dependent(:destroy) }
 
     it "destroys owned lists when destroyed" do
       user.save!
@@ -35,6 +33,10 @@ RSpec.describe User, type: :model do
   end
 
   describe "validations" do
+    it { is_expected.to validate_presence_of(:email) }
+    it { is_expected.to validate_uniqueness_of(:email) }
+    it { is_expected.to validate_format_of(:email).with_message(/invalid/) }
+
     it "is valid with a unique email and password" do
       expect(user).to be_valid
     end
