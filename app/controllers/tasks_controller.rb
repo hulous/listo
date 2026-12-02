@@ -6,7 +6,7 @@ class TasksController < ApplicationController
     @task = authorize(@list.tasks.build(task_params))
 
     if @task.save
-      redirect_to(@list, notice: "Task was successfully created.")
+      redirect_to(@list, notice: t("tasks.flash.created"))
 
       return
     end
@@ -18,7 +18,7 @@ class TasksController < ApplicationController
 
   def update
     if @task.update(task_params)
-      redirect_to(@list, notice: "Task was successfully updated.")
+      redirect_to(@list, notice: t("tasks.flash.updated"))
       return
     end
 
@@ -28,13 +28,13 @@ class TasksController < ApplicationController
   def toggle
     @task.toggle_completion!
 
-    redirect_to(@list, notice: "Task status was successfully updated.")
+    redirect_to(@list, notice: t("tasks.flash.toggled"))
   end
 
   def destroy
     @task.destroy!
 
-    redirect_to(@list, notice: "Task was successfully deleted.")
+    redirect_to(@list, notice: t("tasks.flash.deleted"))
   end
 
   private

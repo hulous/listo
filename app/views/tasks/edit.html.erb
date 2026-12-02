@@ -1,8 +1,8 @@
 <main class="list-form-page">
   <div class="list-form-page__header">
-    <p class="lists-page__eyebrow">Task</p>
-    <h1>Edit task</h1>
+    <p class="lists-page__eyebrow"><%= t("tasks.edit.eyebrow") %></p>
+    <h1><%= t("tasks.edit.title") %></h1>
   </div>
   <%= render "form", list: @list, task: @task %>
-  <%= link_to "Back to list", list_path(@list), class: "list-form-page__back" %>
+  <%= link_to t("tasks.edit.back"), list_path(@list), class: "list-form-page__back" %>
 </main>

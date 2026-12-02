@@ -7,7 +7,7 @@
     <%= link_to "Back to lists", lists_path, class: "list-form-page__back" %>
   </div>
   <section class="list-show__tasks">
-    <h2>Tasks</h2>
+    <h2><%= t("tasks.index.title") %></h2>
     <%= render "tasks/form", list: @list, task: @list.tasks.build %>
     <% @list.tasks.ordered.each do |task| %>
       <article class="task-card">
@@ -16,8 +16,8 @@
           <p><%= task.notes %></p>
         <% end %>
         <%= link_to "Edit", edit_list_task_path(@list, task) %>
-        <%= button_to "Complete", toggle_list_task_path(@list, task), method: :patch %>
-        <%= button_to "Delete", list_task_path(@list, task), method: :delete %>
+        <%= button_to t("tasks.actions.complete"), toggle_list_task_path(@list, task), method: :patch %>
+        <%= button_to t("tasks.actions.delete"), list_task_path(@list, task), method: :delete %>
       </article>
     <% end %>
   </section>

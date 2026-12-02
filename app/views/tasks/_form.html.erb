@@ -6,20 +6,20 @@
   <% end %>
 
   <div class="list-form__field">
-    <%= form.label :title %>
+    <%= form.label :title, t("tasks.form.title") %>
     <%= form.text_field :title, autofocus: true, required: true, maxlength: 200 %>
   </div>
   <div class="list-form__field">
-    <%= form.label :notes %>
+    <%= form.label :notes, t("tasks.form.notes") %>
     <%= form.text_area :notes, maxlength: 5_000 %>
   </div>
   <div class="list-form__field">
-    <%= form.label :due_on %>
+    <%= form.label :due_on, t("tasks.form.due_on") %>
     <%= form.date_field :due_on %>
   </div>
   <div class="list-form__field">
-    <%= form.label :priority %>
-    <%= form.select :priority, Task.priorities.keys.map { |priority| [ priority.humanize, priority ] } %>
+    <%= form.label :priority, t("tasks.form.priority") %>
+    <%= form.select :priority, Task.priorities.keys.map { |priority| [ t("tasks.priorities.#{priority}"), priority ] } %>
   </div>
   <%= form.submit class: "lists-page__button lists-page__button--primary" %>
 <% end %>
