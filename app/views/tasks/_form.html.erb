@@ -1,0 +1,25 @@
+<%= form_with model: [list, task] do |form| %>
+  <% if task.errors.any? %>
+    <div class="list-form__errors" role="alert">
+      <%= task.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="list-form__field">
+    <%= form.label :title %>
+    <%= form.text_field :title, autofocus: true, required: true, maxlength: 200 %>
+  </div>
+  <div class="list-form__field">
+    <%= form.label :notes %>
+    <%= form.text_area :notes, maxlength: 5_000 %>
+  </div>
+  <div class="list-form__field">
+    <%= form.label :due_on %>
+    <%= form.date_field :due_on %>
+  </div>
+  <div class="list-form__field">
+    <%= form.label :priority %>
+    <%= form.select :priority, Task.priorities.keys.map { |priority| [ priority.humanize, priority ] } %>
+  </div>
+  <%= form.submit class: "lists-page__button lists-page__button--primary" %>
+<% end %>
