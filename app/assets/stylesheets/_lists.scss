@@ -1,0 +1,177 @@
+@use "common" as *;
+
+.lists-page,
+.list-form-page,
+.list-show {
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: 3.5rem 2rem;
+}
+
+.lists-page__header {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.lists-page__eyebrow {
+  color: $color-primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.lists-page h1,
+.list-form-page h1,
+.list-show h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.lists-page__button {
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}
+
+.lists-page__button--primary {
+  background: $color-primary;
+  color: $color-white;
+}
+
+.lists-page__button--danger {
+  background: $color-alert-background;
+  color: $color-alert-text;
+}
+
+.lists-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list-card {
+  align-items: center;
+  border: 1px solid $color-border-light;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1rem rgba(31, 41, 55, 0.06);
+  display: flex;
+  justify-content: space-between;
+  min-height: 5rem;
+  padding: 0 1.25rem;
+}
+
+.list-card__link {
+  color: $color-text;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.list-card__action,
+.list-form-page__back {
+  color: $color-primary;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lists-empty {
+  border: 1px dashed $color-border;
+  border-radius: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.lists-empty h2 {
+  margin: 0;
+}
+
+.lists-empty p {
+  color: $color-muted;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.list-form-page__header {
+  margin-bottom: 2rem;
+}
+
+.list-form-page form {
+  max-width: 32rem;
+}
+
+.list-form__field {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.list-form__field label {
+  font-weight: 600;
+}
+
+.list-form__field input {
+  border: 1px solid $color-border;
+  border-radius: 0.4rem;
+  font: inherit;
+  padding: 0.7rem;
+}
+
+.list-form__errors {
+  background: $color-alert-background;
+  border-radius: 0.5rem;
+  color: $color-alert-text;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+}
+
+.list-form__errors p {
+  margin: 0;
+}
+
+.list-form__errors ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.list-form-page__back {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+.list-show__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.list-show__actions form {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .lists-page,
+  .list-form-page,
+  .list-show {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .lists-page__header {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

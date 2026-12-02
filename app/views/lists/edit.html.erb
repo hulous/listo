@@ -1,0 +1,8 @@
+<main class="list-form-page">
+  <div class="list-form-page__header">
+    <p class="lists-page__eyebrow">Keep it up to date</p>
+    <h1>Edit list</h1>
+  </div>
+  <%= render "form", list: @list %>
+  <%= link_to "Back to list", list_path(@list), class: "list-form-page__back" %>
+</main>
