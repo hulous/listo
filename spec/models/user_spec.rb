@@ -15,6 +15,25 @@ RSpec.describe User, type: :model do
     end
   end
 
+  describe "associations" do
+    it "has many owned lists" do
+      association = described_class.reflect_on_association(:owned_lists)
+
+      expect(association.macro).to eq(:has_many)
+      expect(association.class_name).to eq("List")
+      expect(association.foreign_key).to eq("owner_id")
+      expect(association.inverse_of.name).to eq(:owner)
+      expect(association.options[:dependent]).to eq(:destroy)
+    end
+
+    it "destroys owned lists when destroyed" do
+      user.save!
+      create(:list, owner: user)
+
+      expect { user.destroy! }.to change(List, :count).by(-1)
+    end
+  end
+
   describe "validations" do
     it "is valid with a unique email and password" do
       expect(user).to be_valid
