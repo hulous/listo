@@ -38,7 +38,7 @@ rebuild: clean ## Stop containers, delete docker images not used and build conta
 
 # Rails install tools
 bundle: ## Run bundle install
-	$(CONTAINER_APP_MANAGER) compose run --rm $(WEB_CONTAINER_NAME) bundle install
+	$(CONTAINER_APP_MANAGER) compose run --rm --entrypoint bundle $(WEB_CONTAINER_NAME) install
 
 migrate: ## Run rake db migrate
 	$(CONTAINER_APP_MANAGER) compose run --rm $(WEB_CONTAINER_NAME) bundle exec rake db:migrate
