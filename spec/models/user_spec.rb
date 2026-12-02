@@ -34,8 +34,14 @@ RSpec.describe User, type: :model do
 
   describe "validations" do
     it { is_expected.to validate_presence_of(:email) }
-    it { is_expected.to validate_uniqueness_of(:email) }
-    it { is_expected.to validate_format_of(:email).with_message(/invalid/) }
+    it { is_expected.to validate_uniqueness_of(:email).case_insensitive }
+
+    it "rejects invalid email addresses" do
+      user.email = FFaker::Lorem.word
+
+      expect(user).not_to be_valid
+      expect(user.errors[:email]).to include("is invalid")
+    end
 
     it "is valid with a unique email and password" do
       expect(user).to be_valid
@@ -49,7 +55,7 @@ RSpec.describe User, type: :model do
     end
 
     it "requires a valid email format" do
-      user.email = "not-an-email"
+      user.email = FFaker::Lorem.word
 
       expect(user).not_to be_valid
       expect(user.errors[:email]).to be_present

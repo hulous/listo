@@ -37,10 +37,11 @@ RSpec.describe List, type: :model do
     end
 
     it "rejects duplicate names for the same owner" do
-      create(:list, owner: list.owner, name: list.name)
+      existing_list = create(:list)
+      duplicate_list = build(:list, owner: existing_list.owner, name: existing_list.name)
 
-      expect(list).not_to be_valid
-      expect(list.errors[:name]).to be_present
+      expect(duplicate_list).not_to be_valid
+      expect(duplicate_list.errors[:name]).to be_present
     end
 
     it "allows the same name for different owners" do
@@ -52,10 +53,11 @@ RSpec.describe List, type: :model do
 
   describe ".alphabetical" do
     it "orders lists by name" do
-      create(:list, owner: list.owner, name: "Zebra")
-      first = create(:list, owner: list.owner, name: "Apple")
+      owner = create(:user)
+      create(:list, owner: owner, name: "Zebra")
+      first = create(:list, owner: owner, name: "Apple")
 
-      expect(described_class.alphabetical.first).to eq(first)
+      expect(owner.owned_lists.alphabetical.first).to eq(first)
     end
   end
 end
