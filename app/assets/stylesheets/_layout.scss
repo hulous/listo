@@ -7,24 +7,24 @@
 }
 
 .navbar {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: $space * 0.75 $space * 1.5;
   background: $color-surface;
   border-bottom: 1px solid $color-border;
+  display: flex;
+  justify-content: space-between;
+  padding: $space * 0.75 $space * 1.5;
 
   &__brand {
-    font-weight: 700;
     font-size: 1.25rem;
+    font-weight: 700;
     text-decoration: none;
     color: inherit;
   }
 
   &__links {
+    align-items: center;
     display: flex;
     gap: $space;
-    align-items: center;
   }
 
   &__user {
@@ -37,11 +37,11 @@
 }
 
 .page-header {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
   gap: $space;
+  justify-content: space-between;
   margin-bottom: $space;
 
   h1 {
@@ -51,6 +51,7 @@
   &__actions {
     display: flex;
     gap: $space * 0.5;
+    flex-wrap: wrap;
   }
 }
 

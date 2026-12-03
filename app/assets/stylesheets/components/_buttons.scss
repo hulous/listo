@@ -3,20 +3,20 @@
 
 .button,
 input[type="submit"] {
-  display: inline-block;
-  padding: $space * 0.5 $space;
   border: 1px solid transparent;
   border-radius: $radius;
   background: $color-primary;
-  color: #fff;
+  color: $color-white;
+  cursor: pointer;
+  display: inline-block;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
-  cursor: pointer;
+  padding: $space * 0.5 $space;
 
   &:hover {
     background: $color-primary-dark;
-    color: #fff;
+    color: $color-white;
   }
 }
 

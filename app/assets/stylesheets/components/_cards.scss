@@ -1,22 +1,27 @@
 @use "../variables" as *;
 
 .card-list {
+  gap: $space;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: $space;
-  padding: 0;
   list-style: none;
+  padding: 0;
 }
 
 .card {
-  padding: $space;
+  align-items: center;
   background: $color-surface;
   border: 1px solid $color-border;
   border-radius: $radius;
+  display: flex;
+  justify-content: space-between;
+  gap: $space;
+  padding: $space;
 
   &__title {
     font-weight: 600;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -29,12 +34,12 @@
   background: $color-border;
 
   &--high {
-    background: #fee2e2;
-    color: #991b1b;
+    background: $color-badge-high-bg;
+    color: $color-badge-high-text;
   }
 
   &--low {
-    background: #e0f2fe;
-    color: #075985;
+    background: $color-badge-low-bg;
+    color: $color-badge-low-text;
   }
 }

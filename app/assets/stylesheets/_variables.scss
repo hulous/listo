@@ -1,4 +1,4 @@
-// Design tokens shared by every partial. Import with: @use "variables" as *;
+// Design tokens shared by every partial.
 $font-stack: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 $mono-stack: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -6,6 +6,7 @@ $color-text: #1f2937;
 $color-muted: #6b7280;
 $color-border: #e5e7eb;
 $color-surface: #ffffff;
+$color-white: #ffffff;
 $color-background: #f9fafb;
 $color-primary: #2563eb;
 $color-primary-dark: #1d4ed8;
@@ -14,6 +15,10 @@ $color-success-bg: #ecfdf5;
 $color-success-text: #065f46;
 $color-error-bg: #fef2f2;
 $color-error-text: #991b1b;
+$color-badge-high-bg: #fee2e2;
+$color-badge-high-text: #991b1b;
+$color-badge-low-bg: #e0f2fe;
+$color-badge-low-text: #075985;
 
 $radius: 0.5rem;
 $space: 1rem;
