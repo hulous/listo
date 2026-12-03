@@ -1,0 +1,56 @@
+@use "common" as *;
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 32rem;
+}
+
+.form .field {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.form .field label {
+  font-weight: 600;
+}
+
+.form .field input,
+.form .field select,
+.form .field textarea {
+  border: 1px solid $color-border;
+  border-radius: 0.4rem;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.7rem;
+  width: 100%;
+}
+
+.form .field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.form .actions {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.form__errors {
+  background: $color-alert-background;
+  border-radius: 0.5rem;
+  color: $color-alert-text;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+}
+
+.form__errors p {
+  margin: 0;
+}
+
+.form__errors ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}

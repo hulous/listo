@@ -1,18 +1,12 @@
-<%= form_with model: list do |form| %>
-  <% if list.errors.any? %>
-    <div class="list-form__errors" role="alert">
-      <p>Please fix the following errors:</p>
-      <ul>
-        <% list.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<%= form_with model: list, class: "form list-form" do |form| %>
+  <%= render "shared/form_errors", record: list %>
 
-  <div class="list-form__field">
+  <div class="field">
     <%= form.label :name %>
     <%= form.text_field :name, autofocus: true, required: true, maxlength: 100 %>
   </div>
-  <%= form.submit class: "lists-page__button lists-page__button--primary" %>
+
+  <div class="actions">
+    <%= form.submit class: "button button--primary" %>
+  </div>
 <% end %>

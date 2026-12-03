@@ -8,17 +8,14 @@
   </div>
   <section class="list-show__tasks">
     <h2><%= t("tasks.index.title") %></h2>
-    <%= render "tasks/form", list: @list, task: @list.tasks.build %>
-    <% @list.tasks.ordered.each do |task| %>
-      <article class="task-card">
-        <h3><%= task.title %></h3>
-        <% if task.notes.present? %>
-          <p><%= task.notes %></p>
-        <% end %>
-        <%= link_to "Edit", edit_list_task_path(@list, task) %>
-        <%= button_to t("tasks.actions.complete"), toggle_list_task_path(@list, task), method: :patch %>
-        <%= button_to t("tasks.actions.delete"), list_task_path(@list, task), method: :delete %>
-      </article>
+    <% if policy(@list).manage_tasks? %>
+      <%= render "tasks/form", list: @list, task: @new_task %>
+    <% end %>
+    
+    <% @tasks.each do |task| %>
+      <%= render "tasks/task", task: task %>
     <% end %>
   </section>
+
+  <p><%= link_to(t(".back"), lists_path) %></p>
 </main>

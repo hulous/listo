@@ -10,10 +10,7 @@
   <% if @lists.any? %>
     <ul class="lists-grid">
       <% @lists.each do |list| %>
-        <li class="list-card">
-          <%= link_to list.name, list_path(list), class: "list-card__link" %>
-          <%= link_to "View", list_path(list), class: "list-card__action" %>
-        </li>
+        <%= render "list", list: list %>
       <% end %>
     </ul>
   <% else %>
