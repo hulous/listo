@@ -7,7 +7,8 @@
 
     <div class="welcome__actions">
       <% if user_signed_in? %>
-        <%= link_to "Go to your account", edit_user_registration_path, class: "welcome__button welcome__button--primary" %>
+        <%= link_to "View your lists", lists_path, class: "welcome__button welcome__button--primary" %>
+        <%= link_to "Go to your account", edit_user_registration_path, class: "welcome__button welcome__button--secondary" %>
       <% else %>
         <%= link_to "Get started", new_user_registration_path, class: "welcome__button welcome__button--primary" %>
         <%= link_to "Sign in", new_user_session_path, class: "welcome__button welcome__button--secondary" %>
