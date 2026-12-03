@@ -7,10 +7,13 @@
     <% if can_manage %>
       <%=
         button_to(
-          toggle_list_path(task.list, task),
+          toggle_list_task_path(task.list, task),
           method: :patch,
           class: "task__toggle",
-          form: { class: "task__toggle-form" },
+          form: {
+            class: "task__toggle-form",
+            data: { turbo: false }
+          },
           "aria-label": t(completed ? ".mark_completed" : ".mark_incomplete", title: task.title)
         ) do
       %>

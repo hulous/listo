@@ -24,7 +24,7 @@ class TasksController < ApplicationController
         format.turbo_stream
       end
     else
-      render(:edit, status: :unprocessable_entity)
+      render(:edit, status: :unprocessable_content)
     end
   end
 

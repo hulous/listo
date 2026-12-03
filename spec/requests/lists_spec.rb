@@ -34,7 +34,7 @@ RSpec.describe "Lists", type: :request do
     it "renders the form when the list is invalid" do
       post lists_path, params: { list: { name: "" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("Name can&#39;t be blank")
     end
   end
@@ -85,7 +85,7 @@ RSpec.describe "Lists", type: :request do
 
       patch list_path(list), params: { list: { name: "" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("Name can&#39;t be blank")
     end
   end

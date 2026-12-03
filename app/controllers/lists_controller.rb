@@ -25,7 +25,7 @@ class ListsController < ApplicationController
       return
     end
 
-    render(:new, status: :unprocessable_entity)
+    render(:new, status: :unprocessable_content)
   end
 
   def edit; end
@@ -37,7 +37,7 @@ class ListsController < ApplicationController
       return
     end
 
-    render(:edit, status: :unprocessable_entity)
+    render(:edit, status: :unprocessable_content)
   end
 
   def destroy

@@ -19,6 +19,16 @@ RSpec.describe "Tasks", type: :request do
     end
   end
 
+  describe "GET /lists/:list_id/tasks/:id/edit" do
+    it "renders the edit form for an owned task" do
+      task = create(:task, list: list)
+
+      get edit_list_task_path(list, task)
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe "PATCH /lists/:list_id/tasks/:id" do
     it "updates a task" do
       task = create(:task, list: list)

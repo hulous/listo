@@ -1,0 +1,57 @@
+require "rails_helper"
+
+RSpec.describe "Tasks", type: :system do
+  include Warden::Test::Helpers
+
+  let(:user) { create(:user, password: "password", password_confirmation: "password") }
+  let(:list) { create(:list, owner: user) }
+
+  before { login_as(user, scope: :user) }
+
+  it "creates a task from a list" do
+    visit list_path(list)
+
+    fill_in "Title", with: "Buy groceries"
+    fill_in "Notes", with: "Remember the milk"
+    click_button "Create Task"
+
+    expect(page).to have_css(".task__title", text: "Buy groceries")
+    expect(page).to have_text("Remember the milk")
+  end
+
+  it "edits a task" do
+    task = create(:task, list: list, title: "Old task")
+
+    visit edit_list_task_path(list, task)
+    fill_in "Title", with: "Updated task"
+    click_button "Update Task"
+
+    visit list_path(list)
+    expect(page).to have_css(".task__title", text: "Updated task")
+  end
+
+  it "toggles a task complete" do
+    task = create(:task, list: list, title: "Finish report")
+
+    visit list_path(list)
+    within "#task_#{task.id}" do
+      find("button.task__toggle").click
+    end
+
+    visit list_path(list)
+    expect(page).to have_css("#task_#{task.id} article.task--completed")
+    expect(page).to have_text("✓")
+  end
+
+  it "deletes a task" do
+    task = create(:task, list: list, title: "Temporary task")
+
+    visit list_path(list)
+    within "#task_#{task.id}" do
+      click_button "Delete"
+    end
+
+    expect(page).not_to have_css("#task_#{task.id}")
+    expect(page).not_to have_text("Temporary task")
+  end
+end

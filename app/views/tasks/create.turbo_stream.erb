@@ -1,4 +1,4 @@
-<% if task.persisted? %>
+<% if @task.persisted? %>
   <%=
     turbo_stream.append(
       "tasks",
@@ -10,16 +10,14 @@
   <%=
     turbo_stream.replace(
       "new_task_form",
-      partial: "tasks/form",
-      locals: { task: Task.new(list: @list) }
+      render(partial: "tasks/form", locals: { task: Task.new(list: @list) })
     )
   %>
 <% else %>
   <%=
     turbo_stream.replace(
       "new_task_form",
-      partial: "tasks/form",
-      locals: { task: @new_task }
+      render(partial: "tasks/form", locals: { task: @new_task })
     )
   %>
 <% end %>
