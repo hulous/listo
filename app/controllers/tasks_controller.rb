@@ -6,23 +6,26 @@ class TasksController < ApplicationController
     @task = authorize(@list.tasks.build(task_params))
 
     if @task.save
-      redirect_to(@list, notice: t("tasks.flash.created"))
-
-      return
+      respond_to do |format|
+        format.html { redirect_to(@list, notice: t("tasks.flash.created")) }
+        format.turbo_stream { @new_task = @list.tasks.build }
+      end
+    else
+      redirect_to(@list, alert: @task.errors.full_messages.to_sentence)
     end
-
-    redirect_to(@list, alert: @task.errors.full_messages.to_sentence)
   end
 
   def edit; end
 
   def update
     if @task.update(task_params)
-      redirect_to(@list, notice: t("tasks.flash.updated"))
-      return
+      respond_to do |format|
+        format.html { redirect_to(@list, notice: t("tasks.flash.updated")) }
+        format.turbo_stream
+      end
+    else
+      render(:edit, status: :unprocessable_entity)
     end
-
-    render(:edit, status: :unprocessable_entity)
   end
 
   def toggle
@@ -34,7 +37,10 @@ class TasksController < ApplicationController
   def destroy
     @task.destroy!
 
-    redirect_to(@list, notice: t("tasks.flash.deleted"))
+    respond_to do |format|
+      format.html { redirect_to(@list, notice: t("tasks.flash.deleted")) }
+      format.turbo_stream
+    end
   end
 
   private
