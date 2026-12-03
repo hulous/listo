@@ -12,9 +12,11 @@
       <%= render "tasks/form", list: @list, task: @new_task %>
     <% end %>
     
-    <% @tasks.each do |task| %>
-      <%= render "tasks/task", task: task %>
-    <% end %>
+    <div id="tasks">
+      <% @tasks.each do |task| %>
+        <%= render "tasks/task", task: task %>
+      <% end %>
+    </div>
   </section>
 
   <p><%= link_to(t(".back"), lists_path) %></p>

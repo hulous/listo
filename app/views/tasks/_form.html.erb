@@ -1,4 +1,5 @@
 <% form_id = task.new_record? ? "new_task_form" : dom_id(task, :form) -%> 
+
 <%= form_with(model: [task.list, task], id: form_id, class: "form task-form") do |form| %>
   <%= render "shared/form_errors", record: task %>
 

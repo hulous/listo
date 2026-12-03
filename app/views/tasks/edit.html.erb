@@ -1,8 +1,13 @@
-<main class="list-form-page">
-  <div class="list-form-page__header">
-    <p class="lists-page__eyebrow"><%= t("tasks.edit.eyebrow") %></p>
-    <h1><%= t("tasks.edit.title") %></h1>
-  </div>
-  <%= render "form", list: @list, task: @task %>
-  <%= link_to t("tasks.edit.back"), list_path(@list), class: "list-form-page__back" %>
-</main>
+<% content_for(:title, t(".title")) %>
+
+<%= turbo_frame_tag(@task) do %>
+  <%= render "form", task: @task %>
+<% end %>
+
+<%=
+  link_to(
+    t("tasks.edit.back"),
+    list_path(@list),
+    class: "list-form-page__back"
+  )
+%>
