@@ -1,0 +1,53 @@
+// @use "variables" as *;
+
+// form[action*="/users"] {
+//   margin: 3rem auto;
+//   max-width: 28rem;
+
+//   .field {
+//     margin-bottom: 1.25rem;
+//   }
+
+//   label {
+//     display: block;
+//     font-weight: 600;
+//     margin-bottom: 0.5rem;
+//   }
+
+//   input[type="email"],
+//   input[type="password"],
+//   input[type="text"] {
+//     border: 1px solid $color-border;
+//     border-radius: 0.375rem;
+//     box-sizing: border-box;
+//     color: $color-text;
+//     font: inherit;
+//     padding: 0.625rem 0.75rem;
+//     width: 100%;
+
+//     &:focus {
+//       border-color: $color-primary;
+//       outline: 2px solid $color-primary-light;
+//       outline-offset: 1px;
+//     }
+//   }
+
+//   input[type="checkbox"] {
+//     margin-right: 0.5rem;
+//   }
+
+//   .actions {
+//     margin: 1.5rem 0;
+//   }
+
+//   input[type="submit"] {
+//     background: $color-primary;
+//     border: 0;
+//     border-radius: 0.375rem;
+//     color: $color-white;
+//     cursor: pointer;
+//     font: inherit;
+//     font-weight: 600;
+//     padding: 0.625rem 1rem;
+//   }
+// }

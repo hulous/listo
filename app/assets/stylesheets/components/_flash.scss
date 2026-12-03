@@ -1,0 +1,18 @@
+@use "../variables" as *;
+
+.flash__message {
+  max-width: 56rem;
+  margin: $space auto 0;
+  padding: $space * 0.75 $space;
+  border-radius: $radius;
+
+  &--notice {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--alert {
+    background: $color-error-bg;
+    color: $color-error-text;
+  }
+}

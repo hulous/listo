@@ -1,0 +1,66 @@
+@use "variables" as *;
+
+.container {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: $space * 1.5;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space * 0.75 $space * 1.5;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  &__brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__links {
+    display: flex;
+    gap: $space;
+    align-items: center;
+  }
+
+  &__user {
+    color: $color-muted;
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+    }
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space;
+  margin-bottom: $space;
+
+  h1 {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space * 0.5;
+  }
+}
+
+.welcome {
+  max-width: 40rem;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.empty-state {
+  color: $color-muted;
+  font-style: italic;
+}
