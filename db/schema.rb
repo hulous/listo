@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_214949) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -34,8 +34,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_214949) do
     t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position", null: false
     t.index ["due_on"], name: "index_tasks_on_due_on_incomplete", where: "(completed = false)"
-    t.index ["list_id"], name: "index_tasks_on_list_id"
+    t.index ["list_id", "position"], name: "index_tasks_on_list_id_and_position", unique: true
     t.check_constraint "char_length(btrim(title::text)) >= 1 AND char_length(btrim(title::text)) <= 200", name: "tasks_title_length"
     t.check_constraint "completed = (completed_at IS NOT NULL)", name: "tasks_completed_consistency"
     t.check_constraint "priority = ANY (ARRAY[0, 1, 2])", name: "tasks_priority_range"

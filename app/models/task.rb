@@ -14,12 +14,13 @@ class Task < ApplicationRecord
   validates :notes, length: { maximum: 5_000 }
 
   before_save :sync_completed_at, if: :will_save_change_to_completed?
+  before_validation :set_position, on: :create
 
   scope :incomplete, -> { where(completed: false) }
   scope :done, -> { where(completed: true) }
   scope :ordered, -> {
     order(:completed, priority: :desc).
-    order(Arel.sql("due_on ASC NULLS LAST"), :id)
+    order(Arel.sql("due_on ASC NULLS LAST"), :position, :id)
   }
 
   def toggle_completion!
@@ -33,6 +34,10 @@ class Task < ApplicationRecord
   end
 
   private
+
+  def set_position
+    self.position ||= (list&.tasks&.maximum(:position) || 0) + 1
+  end
 
   def sync_completed_at
     self.completed_at = completed ? Time.current : nil
