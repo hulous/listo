@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_184130) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
     t.index ["owner_id", "name"], name: "index_lists_on_owner_id_and_name", unique: true
     t.index ["owner_id"], name: "index_lists_on_owner_id"
     t.check_constraint "char_length(btrim(name::text)) >= 1 AND char_length(btrim(name::text)) <= 100", name: "lists_name_length"
+  end
+
+  create_table "tags", force: :cascade do |t|
+    t.bigint "list_id", null: false
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "list_id, lower((name)::text)", name: "index_tags_on_list_id_and_lower_name", unique: true
+    t.index ["list_id"], name: "index_tags_on_list_id"
+    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 30", name: "tags_name_length"
   end
 
   create_table "tasks", force: :cascade do |t|
@@ -55,5 +65,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
   end
 
   add_foreign_key "lists", "users", column: "owner_id", on_delete: :cascade
+  add_foreign_key "tags", "lists"
   add_foreign_key "tasks", "lists", on_delete: :cascade
 end
