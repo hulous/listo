@@ -13,9 +13,16 @@
       <%= render "tasks/form", list: @list, task: @new_task %>
     <% end %>
     
-    <div id="tasks" class="task-list">
+    <div id="tasks" class="task-list"
+      <% if policy(@list).manage_tasks? %>
+        data-controller="sortable"
+      <% end %>
+    >
       <% @tasks.each do |task| %>
         <%= render "tasks/task", task: task %>
+      <% end %>
+      <% if @tasks.empty? %>
+        <p class="empty-state"><%= t("tasks.index.empty") %></p>
       <% end %>
     </div>
   </section>

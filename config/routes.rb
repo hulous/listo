@@ -5,7 +5,10 @@ Rails.application.routes.draw do
 
   resources :lists do
     resources :tasks, only: %i[create edit update destroy] do
-      patch :toggle, on: :member
+      member do
+        patch :toggle
+        patch :move
+      end
     end
   end
 

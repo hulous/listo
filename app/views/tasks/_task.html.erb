@@ -1,7 +1,23 @@
-<%= turbo_frame_tag(task) do %>
-  <article class="task <%= "task--completed" if task.completed? %> <%= "task--overdue" if task.overdue? %> ">
+<% can_manage = policy(task).update? %>
+<%= turbo_frame_tag(
+  task,
+  draggable: can_manage,
+  class: "task-frame",
+  data: (
+    can_manage ?
+      {
+        sortable_target: "item",
+        task_id: task.id,
+        move_url: move_list_task_path(task.list, task),
+        action: "dragstart->sortable#dragStart dragover->sortable#dragOver drop->sortable#drop dragend->sortable#dragEnd"
+      } : {}
+  )
+) do %>
+  <article
+    class="task <%= "task--completed" if task.completed? %> <%= "task--overdue" if task.overdue? %>"
+    <% if can_manage %>style="cursor: grab"<% end %>
+  >
 
-    <% can_manage = policy(task).update? %>
     <% completed = task.completed? %>
     
     <% if can_manage %>
