@@ -55,6 +55,15 @@
   }
 }
 
+.list-section {
+  margin-top: $space * 1.5;
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 $space * 0.75;
+  }
+}
+
 .welcome {
   max-width: 40rem;
   margin: 4rem auto;
