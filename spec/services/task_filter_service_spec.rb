@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe TaskFilter do
+RSpec.describe TaskFilterService do
   let(:scope) { double("task scope") }
 
   describe ".from_params" do
@@ -28,7 +28,7 @@ RSpec.describe TaskFilter do
     end
   end
 
-  describe "#apply" do
+  describe "#call" do
     it "applies search, tag, status, and due filters in sequence" do
       filtered = double("filtered scope")
       expect(scope).to receive(:search).with("groceries").and_return(filtered)
@@ -38,7 +38,7 @@ RSpec.describe TaskFilter do
 
       filter = described_class.new(q: "groceries", tag: "work", status: "done", due: "today")
 
-      expect(filter.apply(scope, today: Date.new(2026, 12, 6))).to eq(:result)
+      expect(filter.call(scope, today: Date.new(2026, 12, 6))).to eq(:result)
     end
 
     it "filters overdue tasks as incomplete tasks before today" do
@@ -46,7 +46,7 @@ RSpec.describe TaskFilter do
       expect(scope).to receive(:incomplete).and_return(incomplete)
       expect(incomplete).to receive(:where).with(due_on: ...(Date.new(2026, 12, 6))).and_return(:result)
 
-      expect(described_class.new(due: "overdue").apply(scope, today: Date.new(2026, 12, 6))).to eq(:result)
+      expect(described_class.new(due: "overdue").call(scope, today: Date.new(2026, 12, 6))).to eq(:result)
     end
   end
 end
