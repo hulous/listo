@@ -23,10 +23,10 @@ class ListMembership < ApplicationRecord
   end
 
   def user_must_exist
-    error.add(:email, :unknow_user) if user.nil?
+    errors.add(:email, :unknown_user) if user.nil?
   end
 
   def user_is_not_the_owner
-    error.add(:email, :is_owner) if user && list && user_id == list.owner_id
+    errors.add(:email, :is_owner) if user && list && user_id == list.owner_id
   end
 end

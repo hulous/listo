@@ -16,6 +16,6 @@ class List < ApplicationRecord
     return if user.nil?
     return :owner if owner_id == user.id
 
-    memberships.find_by(user: user)&.role&to_sym
+    memberships.find_by(user: user)&.role&.to_sym
   end
 end
