@@ -53,7 +53,7 @@ class Task < ApplicationRecord
       list.tasks.update_all("position = -position")
 
       new_positions = Arel::Nodes::Case.new(Task.arel_table[:id])
-      ids.each_with_index { |task_id, index| new_positions.when(task_id).then(index  1) }
+      ids.each_with_index { |task_id, index| new_positions.when(task_id).then(index + 1) }
       list.tasks.where(id: ids).update_all(position: new_positions, updated_at: Time.current)
     end
 
@@ -70,17 +70,17 @@ class Task < ApplicationRecord
 
   # Tags as a comma separated string, for the form field.
   def tag_list
-    (@tag_names || tags.maps(&:name)).join(", ")
+    (@tag_names || tags.map(&:name)).join(", ")
   end
 
-  def tag_list(value)
+  def tag_list=(value)
     @tag_names = value.to_s.split(",").map{ |name| name.squish.downcase }.compact_blank.uniq
   end
 
   private
 
   def assign_position
-    self.position ||= (list.tasks.maximum(:position) || 0)  1
+    self.position ||= (list.tasks.maximum(:position) || 0) + 1
   end
 
   def sync_completed_at
