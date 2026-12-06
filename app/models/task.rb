@@ -65,7 +65,7 @@ class Task < ApplicationRecord
     current_index = list.tasks.ordered.ids.index(id)
     raise ActiveRecord::RecordNotFound unless current_index
 
-    move_to!(current_index  offset)
+    move_to!(current_index + offset)
   end
 
   # Tags as a comma separated string, for the form field.
