@@ -44,6 +44,10 @@ en:
       task:
         priority:
           high: High
+      api_token:
+        name: Name
+        created_at: Created
+        last_used_at: Last used
   lists:
     index:
       eyebrow: Your workspace
@@ -100,6 +104,22 @@ en:
       heading: Tasks due on %{date}
       why: You are receiving this email because reminders are enabled for your account.
       unsubscribe: Unsubscribe from reminders
+  api_tokens:
+    create:
+      created: API token created successfully.
+    destroy:
+      revoked: API token revoked successfully.
+    index:
+      title: API tokens
+      intro_html: "Create a personal access token to use the %{docs} API."
+      copy_now: Copy this token now. It will not be shown again.
+      name_placeholder: "e.g. Local development"
+      create: Create token
+      actions: Actions
+      never: Never
+      revoke: Revoke
+      revoke_named: "Revoke API token %{name}"
+      confirm_revoke: Are you sure you want to revoke this token?
   shared:
     pagination:
       label: Pagination
