@@ -25,6 +25,7 @@ RSpec.describe User, type: :model do
     it { is_expected.to have_many(:owned_lists).class_name("List").with_foreign_key("owner_id").inverse_of(:owner).dependent(:destroy) }
     it { is_expected.to have_many(:list_memberships).dependent(:delete_all) }
     it { is_expected.to have_many(:shared_lists).through(:list_memberships).source(:list) }
+    it { is_expected.to have_many(:api_tokens).dependent(:delete_all) }
 
     it "destroys owned lists when destroyed" do
       user.save!

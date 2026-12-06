@@ -11,6 +11,7 @@ class User < ApplicationRecord
   has_many :owned_lists, class_name: "List", foreign_key: :owner_id, inverse_of: :owner, dependent: :destroy
   has_many :list_memberships, dependent: :delete_all
   has_many :shared_lists, through: :list_memberships, source: :list
+  has_many :api_tokens, dependent: :delete_all
 
   # Signed token for the one click unsubscribe link in reminder emails.
   # It has no expiry date but stops working as soon as reminders_enabled changes.
