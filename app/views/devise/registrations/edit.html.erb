@@ -13,6 +13,11 @@
   <% end %>
 
   <div class="field">
+    <%= f.check_box :reminder_enabled %>
+    <%= f.label :reminder_enabled %>
+  </div>
+
+  <div class="field">
     <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
     <p><%= f.password_field :password, autocomplete: "new-password" %></p>
     <% if @minimum_password_length %>

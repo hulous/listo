@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
 
   # authenticate everywhere
   before_action :authenticate_user!
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
   after_action :verify_authorized, unless: :skip_authorization_check?
   after_action :verify_policy_scoped, if: -> { action_name == "index" && !skip_authorization_check? }
@@ -27,5 +28,10 @@ class ApplicationController < ActionController::Base
 
       format.any { head(:not_found) }
     end
+  end
+
+  # Let users change their reminder preference on the Devise account page.
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :reminders_enabled ])
   end
 end
