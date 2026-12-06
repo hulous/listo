@@ -1,10 +1,10 @@
-class Api::V1::TasksController < BaseController
+class Api::V1::TasksController < Api::V1::BaseController
   before_action :set_list
   before_action :set_task, only: %i[show update destroy]
 
   # GET /api/v1/lists/:list_id/tasks?filter[status]=open&filter[q]=milk&page=2
   def index
-    scope = TaskFilter.from_params(params).apply(policy_scope(@list.tasks).ordered)
+    scope = TaskFilterService.from_params(params).call(policy_scope(@list.tasks).ordered)
     @tasks = paginate(scope.includes(:tags))
   end
 
@@ -54,6 +54,4 @@ class Api::V1::TasksController < BaseController
   def task_params
     params.expect(task: [ :title, :notes, :due_on, :priority, :completed, :tag_list ])
   end
-end
-end
 end

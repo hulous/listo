@@ -1,5 +1,7 @@
 # Settings page where users create and revoke their API tokens.
 class ApiTokensController < ApplicationController
+  skip_after_action :verify_authorized, only: :index
+
   def index
     @api_tokens = policy_scope(ApiToken).order(created_at: :desc)
     @api_token = ApiToken.new

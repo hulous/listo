@@ -43,7 +43,8 @@ class Api::V1::BaseController < ActionController::API
     if api_token
       @current_user = api_token.user
     else
-      request_http_token_authentication(realm: "Listo API", message: { error: "unauthorized" }.to_json)
+      headers["WWW-Authenticate"] = 'Bearer realm="Listo API"'
+      render json: { error: "unauthorized" }, status: :unauthorized
     end
   end
 
@@ -52,7 +53,7 @@ class Api::V1::BaseController < ActionController::API
   end
 
   def paginate(scope)
-    @pagination = Paginator.new(scope, page: params[:page], per_page: 50)
+    @pagination = PaginatorService.new(scope, page: params[:page], per_page: 50)
     @pagination.records
   end
 end

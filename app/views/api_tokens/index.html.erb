@@ -11,7 +11,7 @@
 <% end %>
 
 <%= form_with model: @api_token, class: "form" do |form| %>
-  <%= render "shared/errors", record: @api_token %>
+  <%= render "shared/form_errors", record: @api_token %>
   <div class="task-form__row">
     <div class="field field--grow">
       <%= form.label :name %>

@@ -1,4 +1,4 @@
-class Api::V1::ListsController < BaseController
+class Api::V1::ListsController < Api::V1::BaseController
   before_action :set_list, only: %i[show update destroy]
 
   # GET /api/v1/lists
