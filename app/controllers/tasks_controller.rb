@@ -41,6 +41,7 @@ class TasksController < ApplicationController
       else
         @task.move_to!(params.require(:position).to_i - 1)
     end
+    @list.broadcast_refresh
 
     respond_to do |format|
       format.html { redirect_to(@list, status: :see_other) }

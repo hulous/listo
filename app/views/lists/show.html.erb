@@ -1,4 +1,6 @@
 <main class="container">
+  <%= turbo_stream_from @list %>
+
   <div class="page-header">
     <h1><%= @list.name %></h1>
     <div class="page-header__actions">

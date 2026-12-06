@@ -1,4 +1,8 @@
 class Task < ApplicationRecord
+  after_create_commit :broadcast_list_refresh
+  after_update_commit :broadcast_list_refresh
+  after_destroy_commit :broadcast_list_refresh
+
   belongs_to :list, touch: true
 
   has_many :taggings, dependent: :delete_all
@@ -78,6 +82,10 @@ class Task < ApplicationRecord
   end
 
   private
+
+  def broadcast_list_refresh
+    broadcast_refresh_to list
+  end
 
   def assign_position
     self.position ||= (list.tasks.maximum(:position) || 0) + 1
