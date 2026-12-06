@@ -19,6 +19,11 @@
   </div>
 
   <div class="field">
+    <%= form.label :tag_list, t("tasks.form.tags") %>
+    <%= form.text_field :tag_list %>
+  </div>
+
+  <div class="field">
     <%= form.label :notes, t("tasks.form.notes") %>
     <%= form.text_area :notes, rows: 2, maxlength: 5_000 %>
   </div>

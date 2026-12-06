@@ -1,0 +1,11 @@
+<% if pagination.many_pages? %>
+  <nav class="pagination" aria-label="<%= t(".label") %>">
+    <% if pagination.previous_page %>
+      <%= link_to t(".previous"), url_for(params_for_page.merge(page: pagination.previous_page)), rel: "prev" %>
+    <% end %>
+    <span><%= t(".page_of", page: pagination.page, total: pagination.total_pages) %></span>
+    <% if pagination.next_page %>
+      <%= link_to t(".next"), url_for(params_for_page.merge(page: pagination.next_page)), rel: "next" %>
+    <% end %>
+  </nav>
+<% end %>

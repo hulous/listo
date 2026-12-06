@@ -7,6 +7,9 @@
       <%= link_to "Back to lists", lists_path, class: "button button--secondary" %>
     </div>
   </div>
+
+  <%= render "filters", list: @list, filter: @filter, tags: @tags %>
+
   <section class="tasks">
     <h2><%= t("tasks.index.title") %></h2>
     <% if policy(@list).manage_tasks? %>
@@ -14,15 +17,20 @@
     <% end %>
     
     <div id="tasks" class="task-list"
-      <% if policy(@list).manage_tasks? %>
+      <% if policy(@list).manage_tasks? && !@filter.active? %>
         data-controller="sortable"
+        data-sortable-offset-value="<%= @pagination.offset %>"
+        data-action="dragstart->sortable#dragstart dragover->sortable#dragover drop->sortable#drop dragend->sortable#dragend"
       <% end %>
     >
       <% @tasks.each do |task| %>
         <%= render "tasks/task", task: task %>
       <% end %>
+
       <% if @tasks.empty? %>
-        <p class="empty-state"><%= t("tasks.index.empty") %></p>
+        <p class="empty-state"><%= t(@filter.active? ? ".no_matches" : ".no_tasks") %></p>
+
+        <% render "shared/pagination", pagination: @pagination, params_for_page: { filter: @filter.to_params } %>
       <% end %>
     </div>
   </section>
