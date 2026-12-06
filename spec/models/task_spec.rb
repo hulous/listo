@@ -160,7 +160,7 @@ RSpec.describe Task, type: :model do
 
     it "raises when the task is not in its list's task order" do
       task.save!
-      allow(task.list.tasks.ordered).to receive(:ids).and_return([])
+      allow(task.list.tasks).to receive(:ordered).and_return(double(ids: []))
 
       expect { task.move_by!(1) }.to raise_error(ActiveRecord::RecordNotFound)
     end

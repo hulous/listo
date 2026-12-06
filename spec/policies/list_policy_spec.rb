@@ -13,6 +13,7 @@ RSpec.describe ListPolicy, type: :policy do
     expect(policy.update?).to be(true)
     expect(policy.destroy?).to be(true)
     expect(policy.manage_tasks?).to be(true)
+    expect(policy.manage_members?).to be(true)
   end
 
   it "denies another user access" do
@@ -24,6 +25,7 @@ RSpec.describe ListPolicy, type: :policy do
     expect(other_user_policy.update?).to be(false)
     expect(other_user_policy.destroy?).to be(false)
     expect(other_user_policy.manage_tasks?).to be(false)
+    expect(other_user_policy.manage_members?).to be(false)
   end
 
   it "denies an unauthenticated user access" do
@@ -40,6 +42,7 @@ RSpec.describe ListPolicy, type: :policy do
 
     expect(editor_policy.show?).to be(true)
     expect(editor_policy.manage_tasks?).to be(true)
+    expect(editor_policy.manage_members?).to be(false)
     expect(editor_policy.update?).to be(false)
     expect(editor_policy.destroy?).to be(false)
   end
@@ -51,6 +54,7 @@ RSpec.describe ListPolicy, type: :policy do
 
     expect(viewer_policy.show?).to be(true)
     expect(viewer_policy.manage_tasks?).to be(false)
+    expect(viewer_policy.manage_members?).to be(false)
     expect(viewer_policy.update?).to be(false)
     expect(viewer_policy.destroy?).to be(false)
   end
