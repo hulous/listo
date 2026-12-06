@@ -11,7 +11,7 @@ class ListsController < ApplicationController
   def show
     authorize(@list, :show?)
     @filter = TaskFilterService.from_params(params)
-    @pagination = Paginator.new(
+    @pagination = PaginatorService.new(
       @filter.call(@list.tasks.ordered).includes(:tags),
       page: params[:page]
     )

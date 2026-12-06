@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Paginator do
+RSpec.describe PaginatorService do
   subject(:paginator) { described_class.new(scope, page: page, per_page: 2) }
 
   let(:scope) { double("scope", limit: limited_scope, count: 5) }

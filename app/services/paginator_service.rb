@@ -1,6 +1,6 @@
 # Minimal offset pagination. A dependency such as pagy is a fine alternative;
 # this keeps the moving parts visible and needs no extra gem.
-class Paginator
+class PaginatorService
   attr_reader :page, :per_page
 
   def initialize(scope, page:, per_page: 25)
