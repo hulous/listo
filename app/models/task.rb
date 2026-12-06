@@ -1,12 +1,10 @@
 class Task < ApplicationRecord
-  after_create_commit :broadcast_list_refresh
-  after_update_commit :broadcast_list_refresh
-  after_destroy_commit :broadcast_list_refresh
-
   belongs_to :list, touch: true
 
   has_many :taggings, dependent: :delete_all
   has_many :tags, through: :taggings
+
+  broadcasts_refreshes_to :list
 
   enum :priority, {
     low: 0,
@@ -62,6 +60,10 @@ class Task < ApplicationRecord
     end
 
     list.touch
+
+    # update all skips callbacks, so broadcasts the refresh ourselves.
+    broadcast_refresh_later_to(list)
+
     reload
   end
 
@@ -82,11 +84,6 @@ class Task < ApplicationRecord
   end
 
   private
-
-  def broadcast_list_refresh
-    broadcast_refresh_to list
-  end
-
   def assign_position
     self.position ||= (list.tasks.maximum(:position) || 0) + 1
   end

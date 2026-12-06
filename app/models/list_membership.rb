@@ -7,6 +7,9 @@ class ListMembership < ApplicationRecord
     editor: 1,
   }, default: :viewer, validate: true
 
+  # A member promoted to editor sees the task form appear without reloading.
+  broadcasts_refreshes_to(:list)
+
   attribute :email, :string
 
   before_validation :find_user_by_email, if: -> { email.present? && user_id.nil? }

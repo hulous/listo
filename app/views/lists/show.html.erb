@@ -1,4 +1,5 @@
 <main class="container">
+  <% turbo_refreshes_with(method: :morph, scroll: :preserve) %>
   <%= turbo_stream_from @list %>
 
   <div class="page-header">
