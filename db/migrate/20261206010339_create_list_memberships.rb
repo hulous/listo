@@ -8,7 +8,7 @@ class CreateListMemberships < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :list_memberships, [ :list_id, :user_id ], uniq: true
+    add_index :list_memberships, [ :list_id, :user_id ], unique: true
     add_check_constraint :list_memberships, "role IN (0, 1)", name: "list_memberships_role_change"
   end
 end
