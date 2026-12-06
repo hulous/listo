@@ -2,16 +2,18 @@ require "rails_helper"
 
 RSpec.describe ReminderMailer, type: :mailer do
   describe "due_tomorrow" do
-    let(:mail) { ReminderMailer.due_tomorrow }
+    let(:user) { create(:user) }
+    let!(:task) { create(:task, list: create(:list, owner: user), due_on: Date.current + 1.day) }
+    let(:mail) { ReminderMailer.with(user: user, date: (Date.current + 1.day).to_s).due_tomorrow }
 
     it "renders the headers" do
-      expect(mail.subject).to eq("Due tomorrow")
-      expect(mail.to).to eq(["to@example.org"])
-      expect(mail.from).to eq(["from@example.com"])
+      expect(mail.subject).to eq("1 task due tomorrow")
+      expect(mail.to).to eq([user.email])
+      expect(mail.from).to eq(["no-reply@listo.local"])
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("Hi")
+      expect(mail.body.encoded).to include(task.title)
     end
   end
 

@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :list_membership do
-    list { nil }
-    user { nil }
-    role { 1 }
+    association :list
+    association :user
+    role { :viewer }
   end
 end
