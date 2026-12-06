@@ -23,12 +23,40 @@ RSpec.describe User, type: :model do
 
   describe "associations" do
     it { is_expected.to have_many(:owned_lists).class_name("List").with_foreign_key("owner_id").inverse_of(:owner).dependent(:destroy) }
+    it { is_expected.to have_many(:list_memberships).dependent(:delete_all) }
+    it { is_expected.to have_many(:shared_lists).through(:list_memberships).source(:list) }
 
     it "destroys owned lists when destroyed" do
       user.save!
       create(:list, owner: user)
 
       expect { user.destroy! }.to change(List, :count).by(-1)
+    end
+
+    describe ".with_reminders" do
+      it "returns users with reminders enabled" do
+        enabled = create(:user, reminders_enabled: true)
+        create(:user, reminders_enabled: false)
+
+        expect(described_class.with_reminders).to contain_exactly(enabled)
+      end
+    end
+
+    describe "#remindable_tasks" do
+      it "returns incomplete tasks due today from owned and editable lists" do
+        owned_list = create(:list, owner: user)
+        edited_list = create(:list)
+        create(:list_membership, list: edited_list, user: user, role: :editor)
+        viewer_list = create(:list)
+
+        owned_task = create(:task, list: owned_list, due_on: Date.current, completed: false)
+        edited_task = create(:task, list: edited_list, due_on: Date.current, completed: false)
+        create(:task, list: viewer_list, due_on: Date.current, completed: false)
+        create(:task, list: owned_list, due_on: Date.current, completed: true)
+        create(:task, list: owned_list, due_on: Date.current + 1.day, completed: false)
+
+        expect(user.remindable_tasks(Date.current)).to contain_exactly(owned_task, edited_task)
+      end
     end
   end
 

@@ -22,6 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_151654) do
     t.datetime "updated_at", null: false
     t.index ["list_id", "user_id"], name: "index_list_memberships_on_list_id_and_user_id", unique: true
     t.index ["user_id"], name: "index_list_memberships_on_user_id"
+    t.index ["user_id", "role"], name: "index_list_memberships_on_user_id_and_role"
     t.check_constraint "role = ANY (ARRAY[0, 1])", name: "list_memberships_role_change"
   end
 
@@ -68,6 +69,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_151654) do
     t.integer "position", null: false
     t.virtual "searchable", type: :tsvector, as: "to_tsvector('simple'::regconfig, (((COALESCE(title, ''::character varying))::text || ' '::text) || COALESCE(notes, ''::text)))", stored: true
     t.index ["due_on"], name: "index_tasks_on_due_on_incomplete", where: "(completed = false)"
+    t.index ["due_on", "list_id"], name: "index_tasks_on_due_on_and_list_id_incomplete", where: "(completed = false)"
     t.index ["list_id", "position"], name: "index_tasks_on_list_id_and_position", unique: true
     t.index ["searchable"], name: "index_tasks_on_searchable", using: :gin
     t.check_constraint "char_length(btrim(title::text)) >= 1 AND char_length(btrim(title::text)) <= 200", name: "tasks_title_length"

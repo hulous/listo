@@ -10,13 +10,13 @@ class User < ApplicationRecord
 
   has_many :owned_lists, class_name: "List", foreign_key: :owner_id, inverse_of: :owner, dependent: :destroy
   has_many :list_memberships, dependent: :delete_all
-  has_many :shared_lists, through: :llist_memberships, source: :list
+  has_many :shared_lists, through: :list_memberships, source: :list
 
   # Signed token for the one click unsubscribe link in reminder emails.
   # It has no expiry date but stops working as soon as reminders_enabled changes.
   generates_token_for(:unsubscribe) { reminders_enabled }
 
-  scope :with_reminders, -> { where(reminderd_enabled: true) }
+  scope :with_reminders, -> { where(reminders_enabled: true) }
 
   # Open tasks due on 'date' in lists this user owns or edits (viewer only read).
   def remindable_tasks(date)
