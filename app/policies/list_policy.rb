@@ -29,6 +29,10 @@ class ListPolicy < ApplicationPolicy
     owner? || editor?
   end
 
+  def manage_members?
+    owner?
+  end
+
   class Scope < ApplicationPolicy::Scope
     def resolve
       shared_ids = ListMembership.where(user: user).select(:list_id)

@@ -10,7 +10,7 @@ class ListMembershipPolicy < ApplicationPolicy
   end
 
   def destroy?
-    creste? || record.user_id == user.id
+    create? || record.user_id == user.id
   end
 
   class Scope < ApplicationPolicy::Scope
