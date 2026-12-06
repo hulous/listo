@@ -39,6 +39,11 @@ en:
       low: Low
       normal: Normal
       high: High
+  activerecord:
+    attributes:
+      task:
+        priority:
+          high: High
   lists:
     index:
       eyebrow: Your workspace
@@ -71,6 +76,30 @@ en:
         none: No due date
       apply: Apply filters
       clear: Clear filters
+  memberships:
+    create:
+      shared: List shared successfully.
+    update:
+      updated: Member role updated successfully.
+    destroy:
+      left: You left %{list}.
+      removed: Member removed successfully.
+  unsubscribes:
+    show:
+      title: Unsubscribe from reminders
+      explanation: Stop receiving reminder emails for %{email}?
+      confirm: Unsubscribe
+    create:
+      done: You have been unsubscribed from reminder emails.
+    invalid: This unsubscribe link is invalid or has expired.
+  reminder_mailer:
+    due_tomorrow:
+      subject:
+        one: "%{count} task due tomorrow"
+        other: "%{count} tasks due tomorrow"
+      heading: Tasks due on %{date}
+      why: You are receiving this email because reminders are enabled for your account.
+      unsubscribe: Unsubscribe from reminders
   shared:
     pagination:
       label: Pagination
