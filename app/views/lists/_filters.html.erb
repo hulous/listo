@@ -20,12 +20,12 @@
 
   <div class="field">
     <%= form.label :status, t(".status") %>
-    <%= form.select :status, TaskFilter::STATUSES.map { |s| [ t(".statuses.#{s}"), s ] } %>
+    <%= form.select :status, TaskFilterService::STATUSES.map { |s| [ t(".statuses.#{s}"), s ] } %>
   </div>
 
   <div class="field">
     <%= form.label :due, t(".due") %>
-    <%= form.select :due, TaskFilter::DUE_OPTIONS.map { |d| [ t(".due_options.#{d}"), d ] } %>
+    <%= form.select :due, TaskFilterService::DUE_OPTIONS.map { |d| [ t(".due_options.#{d}"), d ] } %>
   </div>
 
   <div class="actions">
