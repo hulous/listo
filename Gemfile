@@ -18,6 +18,8 @@ gem "stimulus-rails"
 gem "dartsass-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+gem "rswag-api"
+gem "rswag-ui"
 
 # Authentication and internationalized Devise messages
 gem "devise"
@@ -61,6 +63,7 @@ group :development, :test do
 
   # RSpec testing framework for Rails
   gem "rspec-rails", require: false
+  gem "rswag-specs", require: false
   gem "shoulda-matchers", require: false
   gem "rails-controller-testing"
 
