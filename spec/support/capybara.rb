@@ -1,4 +1,6 @@
-Selenium::WebDriver::Chrome::Service.driver_path = "/usr/bin/chromedriver"
+if File.file?("/usr/bin/chromedriver")
+  Selenium::WebDriver::Chrome::Service.driver_path = "/usr/bin/chromedriver"
+end
 
 RSpec.configure do |config|
   config.before(:each, type: :system) do
