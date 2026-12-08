@@ -6,6 +6,19 @@ en:
       title: Listo
       heading: Listo
       tagline: Your todo lists, shared and in sync.
+      signed_in_as_html: "Signed in as %{email}"
+      create_account: Create an account
+      sign_in: Sign in
+  shared:
+    cancel: Cancel
+    footer:
+      language: Language
+    navbar:
+      account: Account
+      api: API tokens
+      sign_out: Sign out
+      sign_in: Sign in
+      sign_up: Sign up
   tasks:
     task:
       mark_completed: "Mark as complete: %{title}"
@@ -120,7 +133,6 @@ en:
       revoke: Revoke
       revoke_named: "Revoke API token %{name}"
       confirm_revoke: Are you sure you want to revoke this token?
-  shared:
     pagination:
       label: Pagination
       previous: Previous
