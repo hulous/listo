@@ -8,11 +8,14 @@ WEB_CONTAINER_NAME := $(APPLICATION_NAME)-web
 attach: ## Attach running web container to see logs
 	$(CONTAINER_APP_MANAGER) attach $(APPLICATION_NAME)_$(WEB_CONTAINER_NAME)_1
 
-up: ## Run containers
+up: swagger ## Run containers
 	$(CONTAINER_APP_MANAGER) compose up
 
-upd: ## Run containers "detached"
+upd: swagger ## Run containers "detached"
 	$(CONTAINER_APP_MANAGER) compose up -d
+
+swagger: ## Generate the OpenAPI document
+	$(CONTAINER_APP_MANAGER) compose run --rm -e RAILS_ENV=test $(WEB_CONTAINER_NAME) bundle exec rspec spec/requests/api/v1/swagger_spec.rb
 
 down: ## Stop containers
 	$(CONTAINER_APP_MANAGER) compose down
@@ -108,7 +111,7 @@ prod_submit_indexnow: ## Submit production URLs to IndexNow. Usage: make prod_su
 	kamal app exec --reuse "env URLS='$(subst ','\\'',$(strip $(URLS)))' bundle exec rake indexnow:submit"
 
 # Other things
-.PHONY: help db_dump db_restore
+.PHONY: help db_dump db_restore up upd swagger
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
