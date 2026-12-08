@@ -13,6 +13,11 @@
   <% end %>
 
   <div class="field">
+    <%= f.label :locale %>
+    <%= f.select :locale, [ [ "English", "en" ], [ "Francais", "fr" ] ] %>
+  </div>
+
+  <div class="field">
     <%= f.check_box :reminders_enabled %>
     <%= f.label :reminders_enabled, t(".reminders_enabled") %>
   </div>
