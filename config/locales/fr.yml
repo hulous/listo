@@ -1,0 +1,140 @@
+fr:
+  app:
+    name: Listo
+  pages:
+    home:
+      title: Listo
+      heading: Listo
+      tagline: Vos listes de tâches, partagées et synchronisées.
+      signed_in_as_html: "Connecté en tant que %{email}"
+      create_account: Créer un compte
+      sign_in: Se connecter
+  shared:
+    cancel: Annuler
+    footer:
+      language: Langue
+    navbar:
+      account: Compte
+      api: Jetons API
+      sign_out: Se déconnecter
+      sign_in: Se connecter
+      sign_up: Créer un compte
+  tasks:
+    task:
+      mark_completed: "Marquer comme terminée : %{title}"
+      mark_incomplete: "Marquer comme non terminée : %{title}"
+      due: "Échéance : %{date}"
+    actions:
+      complete: Terminer
+      delete: Supprimer
+      edit: Modifier
+    edit:
+      eyebrow: Tâche
+      title: Modifier la tâche
+      back: Retour à la liste
+    flash:
+      created: La tâche a été créée avec succès.
+      updated: La tâche a été mise à jour avec succès.
+      toggled: Le statut de la tâche a été mis à jour avec succès.
+      deleted: La tâche a été supprimée avec succès.
+    form:
+      title: Titre
+      notes: Notes
+      due_on: Date d'échéance
+      priority: Priorité
+      tags: Étiquettes (séparées par des virgules)
+    index:
+      title: Tâches
+      empty: Aucune tâche pour le moment.
+      no_matches: Aucune tâche ne correspond aux filtres sélectionnés.
+      no_tasks: Aucune tâche pour le moment.
+    priorities:
+      low: Basse
+      normal: Normale
+      high: Haute
+  activerecord:
+    attributes:
+      task:
+        priority:
+          high: Haute
+      api_token:
+        name: Nom
+        created_at: Créé le
+        last_used_at: Dernière utilisation
+  lists:
+    index:
+      eyebrow: Votre espace de travail
+      title: Listes
+      new: Nouvelle liste
+      owned: Vos listes
+      shared: Partagées avec vous
+      no_lists: Aucune liste pour le moment
+      empty_description: Créez votre première liste pour vous organiser.
+      create: Créer une liste
+    show:
+      no_matches: Aucune tâche ne correspond aux filtres sélectionnés.
+      no_tasks: Aucune tâche pour le moment.
+    filter:
+      search: Rechercher
+      search_placeholder: Rechercher des tâches
+      tag: Étiquette
+      any_tag: Toutes les étiquettes
+      status: Statut
+      statuses:
+        all: Toutes
+        open: Ouvertes
+        done: Terminées
+      due: Date d'échéance
+      due_options:
+        any: Toutes les dates
+        overdue: En retard
+        today: Aujourd'hui
+        week: Cette semaine
+        none: Aucune date d'échéance
+      apply: Appliquer les filtres
+      clear: Effacer les filtres
+  memberships:
+    create:
+      shared: La liste a été partagée avec succès.
+    update:
+      updated: Le rôle du membre a été mis à jour avec succès.
+    destroy:
+      left: Vous avez quitté %{list}.
+      removed: Le membre a été supprimé avec succès.
+  unsubscribes:
+    show:
+      title: Se désabonner des rappels
+      explanation: Ne plus recevoir de rappels par e-mail pour %{email} ?
+      confirm: Se désabonner
+    create:
+      done: Vous ne recevrez plus de rappels par e-mail.
+    invalid: Ce lien de désabonnement est invalide ou a expiré.
+  reminder_mailer:
+    due_tomorrow:
+      subject:
+        one: "%{count} tâche à échéance demain"
+        other: "%{count} tâches à échéance demain"
+      heading: Tâches à échéance le %{date}
+      why: Vous recevez cet e-mail car les rappels sont activés pour votre compte.
+      unsubscribe: Se désabonner des rappels
+  api_tokens:
+    create:
+      created: Le jeton API a été créé avec succès.
+    destroy:
+      revoked: Le jeton API a été révoqué avec succès.
+    index:
+      title: Jetons API
+      intro_html: "Créez un jeton d'accès personnel pour utiliser l'API %{docs}."
+      copy_now: Copiez ce jeton maintenant. Il ne sera plus affiché.
+      name_placeholder: "ex. Développement local"
+      create: Créer un jeton
+      actions: Actions
+      never: Jamais
+      revoke: Révoquer
+      revoke_named: "Révoquer le jeton API %{name}"
+      confirm_revoke: Voulez-vous vraiment révoquer ce jeton API ?
+    pagination:
+      label: Pagination
+      previous: Précédente
+      next: Suivante
+      page_of: Page %{page} sur %{total}
