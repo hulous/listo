@@ -1,6 +1,50 @@
 fr:
   app:
     name: Listo
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%-d %B %Y"
+    month_names:
+      - ~
+      - janvier
+      - février
+      - mars
+      - avril
+      - mai
+      - juin
+      - juillet
+      - août
+      - septembre
+      - octobre
+      - novembre
+      - décembre
+    abbr_month_names:
+      - ~
+      - janv.
+      - févr.
+      - mars
+      - avr.
+      - mai
+      - juin
+      - juil.
+      - août
+      - sept.
+      - oct.
+      - nov.
+      - déc.
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%-d %B %Y à %H:%M"
+  helpers:
+    submit:
+      create: Créer
+      update: Mettre à jour
+    select:
+      prompt: Veuillez sélectionner
   pages:
     home:
       title: Listo
@@ -54,13 +98,38 @@ fr:
       high: Haute
   activerecord:
     attributes:
+      list:
+        name: Nom
       task:
+        title: Titre
+        notes: Notes
+        due_on: Date d'échéance
+        tag_list: Étiquettes
         priority:
           high: Haute
+          low: Basse
+          normal: Normale
       api_token:
         name: Nom
         created_at: Créé le
         last_used_at: Dernière utilisation
+      user:
+        email: Adresse e-mail
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        remember_me: Se souvenir de moi
+        locale: Langue
+        reminders_enabled: Recevoir des e-mails de rappel
+    errors:
+      models:
+        list:
+          attributes:
+            name:
+              blank: doit être renseigné
+        task:
+          attributes:
+            title:
+              blank: doit être renseigné
   lists:
     index:
       eyebrow: Votre espace de travail
