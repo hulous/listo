@@ -33,6 +33,6 @@ class ApplicationController < ActionController::Base
 
   # Let users change their reminder preference on the Devise account page.
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :reminders_enabled ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :reminders_enabled, :locale ])
   end
 end
