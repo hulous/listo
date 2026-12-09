@@ -23,6 +23,9 @@ production:
     database: listo_production
     username: listo
     password: <%= ENV["LISTO_DATABASE_PASSWORD"] %>
+    # Abort any query running longer than this instead of letting it pile up.
+    variables:
+      statement_timeout: <%= ENV.fetch("DB_STATEMENT_TIMEOUT", "5s") %>
   cache:
     <<: *primary_production
     database: listo_production_cache

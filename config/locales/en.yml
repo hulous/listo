@@ -43,6 +43,12 @@ en:
     submit:
       create: Create
       update: Update
+      list:
+        create: Create List
+        update: Update List
+      task:
+        create: Create Task
+        update: Update Task
     select:
       prompt: Please select
   pages:

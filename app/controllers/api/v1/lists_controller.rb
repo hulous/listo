@@ -3,7 +3,7 @@ class Api::V1::ListsController < Api::V1::BaseController
 
   # GET /api/v1/lists
   def index
-    @lists = paginate(policy_scope(List).alphabetical.includes(:owner))
+    @lists = paginate(policy_scope(List).alphabetical.includes(:owner, :memberships).strict_loading)
   end
 
   # GET /api/v1/lists/:id

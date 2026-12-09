@@ -43,6 +43,12 @@ fr:
     submit:
       create: Créer
       update: Mettre à jour
+      list:
+        create: Créer la liste
+        update: Mettre à jour la liste
+      task:
+        create: Créer la tâche
+        update: Mettre à jour la tâche
     select:
       prompt: Veuillez sélectionner
   pages:

@@ -3,7 +3,7 @@ class ListsController < ApplicationController
 
   def index
     authorize(List)
-    lists = policy_scope(List).alphabetical.includes(:owner)
+    lists = policy_scope(List).alphabetical.includes(:owner).strict_loading
     @owner_list = lists.select { |list| list.owner_id == current_user.id }
     @shared_lists = lists.reject { |list| list.owner_id == current_user.id }
   end
@@ -11,10 +11,10 @@ class ListsController < ApplicationController
   def show
     authorize(@list, :show?)
     @filter = TaskFilterService.from_params(params)
-    @pagination = PaginatorService.new(
-      @filter.call(@list.tasks.ordered).includes(:tags),
-      page: params[:page]
-    )
+
+    # strict_loading: any association not preloaded here raises in tests (N+1 guard).
+    tasks = @filter.call(@list.tasks.ordered).includes(:tags).strict_loading
+    @pagination = PaginatorService.new(tasks, page: params[:page])
 
     @tasks = @pagination.records
     @tags = @list.tags.alphabetical

@@ -46,5 +46,8 @@ module Listo
     config.generators do |generator|
       generator.test_framework :rspec, fixtures: false, view_specs: false, routing_specs: false
     end
+
+    # Log (rather than raise) lazy loads on strict_loading records while developing.
+    config.active_record.action_on_strict_loading_violation = :log
   end
 end

@@ -6,6 +6,9 @@
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Lazy-loading an association on a strict_loading record is a bug: fail loudly.
+  config.active_record.action_on_strict_loading_violation = :raise
+
   # While tests run files are not watched, reloading is not necessary.
   config.enable_reloading = false
 
