@@ -1,6 +1,8 @@
 fr:
   app:
     name: Listo
+  rate_limit:
+    exceeded: Trop de requêtes. Veuillez réessayer plus tard.
   date:
     formats:
       default: "%d/%m/%Y"
