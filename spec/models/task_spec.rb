@@ -88,8 +88,10 @@ RSpec.describe Task, type: :model do
     let!(:completed_task) { create(:task, completed: true) }
 
     it "returns incomplete and done tasks" do
-      expect(described_class.incomplete).to contain_exactly(incomplete_task)
-      expect(described_class.done).to contain_exactly(completed_task)
+      tasks = described_class.where(id: [ incomplete_task.id, completed_task.id ])
+
+      expect(tasks.incomplete).to contain_exactly(incomplete_task)
+      expect(tasks.done).to contain_exactly(completed_task)
     end
 
     it "orders incomplete tasks before completed tasks and high priority first" do

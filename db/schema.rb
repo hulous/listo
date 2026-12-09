@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_171244) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_225000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -108,8 +108,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_171244) do
   add_foreign_key "list_memberships", "lists", on_delete: :cascade
   add_foreign_key "list_memberships", "users", on_delete: :cascade
   add_foreign_key "lists", "users", column: "owner_id", on_delete: :cascade
-  add_foreign_key "taggings", "tags"
-  add_foreign_key "taggings", "tasks"
-  add_foreign_key "tags", "lists"
+  add_foreign_key "taggings", "tags", on_delete: :cascade
+  add_foreign_key "taggings", "tasks", on_delete: :cascade
+  add_foreign_key "tags", "lists", on_delete: :cascade
   add_foreign_key "tasks", "lists", on_delete: :cascade
 end

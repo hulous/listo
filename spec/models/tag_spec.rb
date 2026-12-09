@@ -34,7 +34,7 @@ RSpec.describe Tag, type: :model do
       zeta = create(:tag, name: "Zeta")
       alpha = create(:tag, name: "Alpha")
 
-      expect(described_class.alphabetical).to eq([alpha, zeta])
+      expect(described_class.where(id: [ zeta.id, alpha.id ]).alphabetical).to eq([alpha, zeta])
     end
   end
 end
