@@ -4,12 +4,12 @@ if ENV["COVERAGE"]
   SimpleCov.start "rails" do
     enable_coverage :branch
 
-    add_filter "/spec/"
-    add_filter "/config/"
+    skip "/spec/"
+    skip "/config/"
 
-    add_group "Policies", "app/policies"
-    add_group "API", "app/controllers/api"
-    add_group "Subscribers", "app/subscribers"
+    group "Policies", "app/policies"
+    group "API", "app/controllers/api"
+    group "Subscribers", "app/subscribers"
   end
 
   SimpleCov.minimum_coverage 90
