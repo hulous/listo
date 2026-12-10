@@ -25,7 +25,7 @@ make build
 make up
 ```
 
-The Rails application is available at [http://localhost:3001](http://localhost:3001). PostgreSQL is exposed on port `5434` for connections from the host.
+The Rails application is available at [http://localhost:3007](http://localhost:3007). PostgreSQL is exposed on port `5437` for connections from the host.
 
 The web container automatically runs `db:prepare` when the Rails server starts.
 To follow its logs:
@@ -77,6 +77,11 @@ The local Rails server uses the default PostgreSQL connection settings from `con
 
 ## Testing
 
+The test environment uses a separate PostgreSQL database that is recreated before
+the Docker test command runs. Test emails are kept in memory, background jobs are
+collected instead of being executed, and strict-loading violations raise errors.
+When running in CI, Rails eager-loads the application before the suite starts.
+
 Run the RSpec suite locally:
 
 ```bash
@@ -88,6 +93,9 @@ Or run it in Docker:
 ```bash
 make tests
 ```
+
+The CI test job prepares the test database and runs the same RSpec suite with
+`RAILS_ENV=test`.
 
 ## Production and deployment
 
