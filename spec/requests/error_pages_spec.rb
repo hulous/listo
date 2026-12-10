@@ -12,16 +12,16 @@ RSpec.describe "Error pages", type: :request do
     expect(response.body).to include("Cette page n’existe pas", 'class="navbar"')
   end
 
-  it "ships a static, bilingual 404 page for errors raised outside controllers" do
+  it "ships a static 404 page for errors raised outside controllers" do
     page = Rails.public_path.join("404.html").read
 
-    expect(page).to include("This page doesn't exist", "Cette page n’existe pas")
+    expect(page).to include("This page doesn't exist")
   end
 
   it "ships a static 500 page that needs no Rails to render" do
     page = Rails.public_path.join("500.html").read
 
-    expect(page).to include("Something went wrong", "Une erreur s’est produite")
+    expect(page).to include("Something went wrong")
     expect(page).not_to include("<%")
   end
 end

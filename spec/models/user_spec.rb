@@ -112,6 +112,17 @@ RSpec.describe User, type: :model do
     end
   end
 
+  describe "unsubscribe tokens" do
+    it "becomes invalid after reminders are disabled" do
+      user.save!
+      token = user.generate_token_for(:unsubscribe)
+
+      user.update!(reminders_enabled: false)
+
+      expect(User.find_by_token_for(:unsubscribe, token)).to be_nil
+    end
+  end
+
   describe "authentication" do
     it "authenticates with the correct password" do
       user.save!
