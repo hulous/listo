@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
   # authenticate everywhere
   before_action :authenticate_user!
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :set_observability_context
 
   after_action :verify_authorized, unless: :skip_authorization_check?
   after_action :verify_policy_scoped, if: -> { action_name == "index" && !skip_authorization_check? }
@@ -19,13 +20,20 @@ class ApplicationController < ActionController::Base
 
   private
 
+  # Attach the user to every structured event and error report of this request.
+  def set_observability_context
+    context = { user_id: current_user&.id, request_id: request.request_id }
+    Rails.event.set_context(context)
+    Rails.error.set_context(**context)
+  end
+
   def skip_authorization_check?
     devise_controller?
   end
 
   def render_not_found
     respond_to do |format|
-      format.html { render(file: Rails.public_path.join("404.html"), status: :not_found, layout: false) }
+      format.html { render "errors/not_found", status: :not_found }
 
       format.any { head(:not_found) }
     end
