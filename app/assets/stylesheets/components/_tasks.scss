@@ -20,6 +20,14 @@
   }
 }
 
+.task--manageable {
+  cursor: grab;
+}
+
+.task--manageable:active {
+  cursor: grabbing;
+}
+
 // Hide the "no tasks" message as soon as the list contains a task.
 .tasks:has(.task) .empty-state {
   display: none;

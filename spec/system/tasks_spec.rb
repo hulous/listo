@@ -94,7 +94,7 @@ RSpec.describe "Tasks", type: :system do
     expect(page).to have_css(
       "#task_#{task.id}[draggable='true'][data-sortable-target='item']"
     )
-    expect(page).to have_css("#task_#{task.id} .task", style: /cursor:\s*grab/)
+    expect(page).to have_css("#task_#{task.id} .task.task--manageable")
   end
 
 end

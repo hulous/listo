@@ -14,8 +14,8 @@
   )
 ) do %>
   <article
-    class="task <%= "task--completed" if task.completed? %> <%= "task--overdue" if task.overdue? %>"
-    <% if can_manage %>style="cursor: grab"<% end %>
+    class="task <%= "task--manageable" if can_manage %> <%= "task--completed" if task.completed? %> <%= "task--overdue" if task.overdue? %>"
+    <% if can_manage %>style="cursor: grab !important"<% end %>
   >
 
     <% completed = task.completed? %>

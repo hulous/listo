@@ -1,8 +1,10 @@
 # Devise's sign-in controller, with brute-force protection.
 class Users::SessionsController < Devise::SessionsController
+  skip_before_action :authenticate_user!
+
   rate_limit(
-    to: 5,
-    within: 15.minutes,
+    to: 9,
+    within: 3.minutes,
     only: :create,
     with: -> {
       redirect_to(

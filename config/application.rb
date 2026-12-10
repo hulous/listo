@@ -38,6 +38,7 @@ module Listo
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
     config.time_zone = ENV.fetch("TIME_ZONE", "UTC")
+    config.action_dispatch.default_headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
 
     # Don't generate system test files.
     config.generators.system_tests = nil

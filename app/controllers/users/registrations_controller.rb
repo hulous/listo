@@ -1,5 +1,7 @@
 # Devise's sign-up controller, limited to slow down mass account creation.
 class Users::RegistrationsController < ::Devise::RegistrationsController
+  skip_before_action :authenticate_user!
+
   rate_limit(
     to: 5,
     within: 15.minutes,

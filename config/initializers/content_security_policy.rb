@@ -25,7 +25,7 @@ Rails.application.configure do
   # Generate session nonces for permitted importmap, inline scripts, and inline styles.
   # The import map is an inline <script>, and Turbo's progress bar adds an inline
   # <style>; both carry this nonce, so no 'unsafe-inline' is needed.
-  config.content_security_policy_nonce_generator = ->(request) { request.session.id.to_s }
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
   config.content_security_policy_nonce_directives = %w[script-src style-src]
 
   # Report violations without enforcing the policy.
