@@ -32,10 +32,12 @@ class ApplicationController < ActionController::Base
   end
 
   def render_not_found
-    respond_to do |format|
-      format.html { render "errors/not_found", status: :not_found }
+    I18n.with_locale(current_user&.locale || I18n.default_locale) do
+      respond_to do |format|
+        format.html { render "errors/not_found", status: :not_found }
 
-      format.any { head(:not_found) }
+        format.any { head(:not_found) }
+      end
     end
   end
 
