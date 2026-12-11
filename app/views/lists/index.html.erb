@@ -1,23 +1,39 @@
 <main class="container">
   <div class="page-header">
     <div>
-      <p>Your workspace</p>
-      <h1>Lists</h1>
+      <p><%= t(".eyebrow") %></p>
+      <h1><%= t(".title") %></h1>
     </div>
-    <%= link_to "New list", new_list_path, class: "button" %>
+    <%= link_to t(".new"), new_list_path, class: "button" %>
   </div>
 
-  <% if @lists.any? %>
-    <ul class="card-list">
-      <% @lists.each do |list| %>
-        <%= render "list", list: list %>
-      <% end %>
-    </ul>
+  <% if @owner_list.any? || @shared_lists.any? %>
+    <% if @owner_list.any? %>
+      <section class="list-section">
+        <h2><%= t(".owned") %></h2>
+        <ul class="card-list">
+          <% @owner_list.each do |list| %>
+            <%= render "list", list: list %>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <% if @shared_lists.any? %>
+      <section class="list-section">
+        <h2><%= t(".shared") %></h2>
+        <ul class="card-list">
+          <% @shared_lists.each do |list| %>
+            <%= render "list", list: list %>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
   <% else %>
     <div class="empty-state">
-      <h2>No lists yet</h2>
-      <p>Create your first list to get organized.</p>
-      <%= link_to "Create a list", new_list_path, class: "button" %>
+      <h2><%= t(".no_lists") %></h2>
+      <p><%= t(".empty_description") %></p>
+      <%= link_to t(".create"), new_list_path, class: "button" %>
     </div>
   <% end %>
 </main>

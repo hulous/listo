@@ -40,6 +40,15 @@ en:
       normal: Normal
       high: High
   lists:
+    index:
+      eyebrow: Your workspace
+      title: Lists
+      new: New list
+      owned: Your lists
+      shared: Shared with you
+      no_lists: No lists yet
+      empty_description: Create your first list to get organized.
+      create: Create a list
     show:
       no_matches: No tasks match the selected filters.
       no_tasks: No tasks yet.

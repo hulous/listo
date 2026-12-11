@@ -2,11 +2,14 @@ class ListsController < ApplicationController
   before_action :set_list, only: %i[show edit update destroy]
 
   def index
-    authorize List
-    @lists = policy_scope(List).alphabetical
+    authorize(List)
+    lists = policy_scope(List).alphabetical.includes(:owner)
+    @owner_list = lists.select { |list| list.owner_id == current_user.id }
+    @shared_lists = lists.reject { |list| list.owner_id == current_user.id }
   end
 
   def show
+    authorize(@list, :show?)
     @filter = TaskFilter.from_params(params)
     @pagination = Paginator.new(
       @filter.apply(@list.tasks.ordered).includes(:tags),
@@ -16,6 +19,7 @@ class ListsController < ApplicationController
     @tasks = @pagination.records
     @tags = @list.tags.alphabetical
     @new_task = Task.new(list: @list)
+    @my_membership = @list.memberships.find_by(user: current_user)
   end
 
   def new
@@ -35,9 +39,12 @@ class ListsController < ApplicationController
     render(:new, status: :unprocessable_content)
   end
 
-  def edit; end
+  def edit
+    authorize(@list, :update?)
+  end
 
   def update
+    authorize(@list, :update?)
     if @list.update(list_params)
       redirect_to(@list, notice: "List was successfully updated.")
 
@@ -48,6 +55,7 @@ class ListsController < ApplicationController
   end
 
   def destroy
+    authorize(@list, :destroy?)
     @list.destroy!
 
     redirect_to(lists_path, notice: "List was successfully deleted.")

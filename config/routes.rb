@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   root "pages#home"
 
   resources :lists do
+    resources :memberships, only: %i[create update destroy]
+
     resources :tasks, only: %i[create edit update destroy] do
       member do
         patch :toggle
