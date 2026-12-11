@@ -131,6 +131,56 @@ components:
 security:
 - bearerAuth: []
 paths:
+  "/api/v1/lists/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    delete:
+      summary: Delete a list
+      tags:
+      - Lists
+      responses:
+        '204':
+          description: list deleted
+    patch:
+      summary: Update a list
+      tags:
+      - Lists
+      parameters: []
+      responses:
+        '200':
+          description: list updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - list
+              properties:
+                list:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+        required: true
+    get:
+      summary: Show a list
+      tags:
+      - Lists
+      responses:
+        '200':
+          description: list returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/List"
   "/api/v1/lists/{list_id}/tasks/{id}":
     parameters:
     - name: list_id
@@ -188,56 +238,6 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/Task"
-  "/api/v1/lists/{id}":
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema:
-        type: integer
-    delete:
-      summary: Delete a list
-      tags:
-      - Lists
-      responses:
-        '204':
-          description: list deleted
-    patch:
-      summary: Update a list
-      tags:
-      - Lists
-      parameters: []
-      responses:
-        '200':
-          description: list updated
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-              - list
-              properties:
-                list:
-                  type: object
-                  properties:
-                    name:
-                      type: string
-        required: true
-    get:
-      summary: Show a list
-      tags:
-      - Lists
-      responses:
-        '200':
-          description: list returned
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    "$ref": "#/components/schemas/List"
   "/api/v1/lists/{list_id}/tasks":
     parameters:
     - name: list_id
@@ -319,23 +319,6 @@ paths:
                       type: string
         required: true
   "/api/v1/lists":
-    get:
-      summary: List accessible lists
-      tags:
-      - Lists
-      parameters:
-      - name: page
-        in: query
-        required: false
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: lists returned
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/PaginatedLists"
     post:
       summary: Create a list
       tags:
@@ -367,3 +350,20 @@ paths:
                     name:
                       type: string
         required: true
+    get:
+      summary: List accessible lists
+      tags:
+      - Lists
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: lists returned
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/PaginatedLists"
