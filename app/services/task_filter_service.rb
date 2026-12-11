@@ -1,6 +1,5 @@
-# The filter bar on a list page, as a plain Ruby object.
-# It is built from query-string parameters and applied to a Task relation.
-class TaskFilter
+# Builds and applies the filters used on a list page.
+class TaskFilterService
   include ActiveModel::Model
   include ActiveModel::Attributes
 
@@ -14,11 +13,15 @@ class TaskFilter
 
   def self.from_params(params)
     new(
-      params.permit(filter: %i[q tag status due]
-    ).fetch(:filter, {}))
+      params.permit(filter: %i[q tag status due]).fetch(:filter, {})
+    )
   end
 
-  def apply(scope, today: Date.current)
+  def self.call(scope, params, today: Date.current)
+    from_params(params).call(scope, today:)
+  end
+
+  def call(scope, today: Date.current)
     scope = scope.search(q) if q.present?
     scope = scope.tagged_with(tag) if tag.present?
     scope = apply_status(scope)
@@ -26,12 +29,10 @@ class TaskFilter
     apply_due(scope, today)
   end
 
-  # True when anything narrows the list (used to disable drag and drop,
-  # because a position only makes sense in the complete list).
   def active?
-    q.present? || \
-      tag.present? || \
-      status != "all" || \
+    q.present? ||
+      tag.present? ||
+      status != "all" ||
       due != "any"
   end
 
@@ -48,19 +49,19 @@ class TaskFilter
 
   def apply_status(scope)
     case status
-      when "open" then scope.incomplete
-      when "done" then scope.done
-      else scope
+    when "open" then scope.incomplete
+    when "done" then scope.done
+    else scope
     end
   end
 
   def apply_due(scope, today)
     case due
-      when "overdue" then scope.incomplete.where(due_on: ...today)
-      when "today" then scope.where(due_on: today)
-      when "week" then scope.where(due_on: today..today.end_of_week)
-      when "none" then scope.where(due_on: nil)
-      else scope
+    when "overdue" then scope.incomplete.where(due_on: ...today)
+    when "today" then scope.where(due_on: today)
+    when "week" then scope.where(due_on: today..today.end_of_week)
+    when "none" then scope.where(due_on: nil)
+    else scope
     end
   end
 end

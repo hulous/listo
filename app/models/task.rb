@@ -4,6 +4,8 @@ class Task < ApplicationRecord
   has_many :taggings, dependent: :delete_all
   has_many :tags, through: :taggings
 
+  broadcasts_refreshes_to :list
+
   enum :priority, {
     low: 0,
     normal: 1,
@@ -58,6 +60,10 @@ class Task < ApplicationRecord
     end
 
     list.touch
+
+    # update all skips callbacks, so broadcasts the refresh ourselves.
+    broadcast_refresh_later_to(list)
+
     reload
   end
 
@@ -78,7 +84,6 @@ class Task < ApplicationRecord
   end
 
   private
-
   def assign_position
     self.position ||= (list.tasks.maximum(:position) || 0) + 1
   end

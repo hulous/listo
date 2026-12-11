@@ -5,6 +5,8 @@ class List < ApplicationRecord
   has_many :tags,  dependent: :delete_all
   has_many :memberships, class_name: "ListMembership", dependent: :delete_all
   has_many :members,  through: :memberships, source: :user
+  after_update_commit { broadcast_refresh_to self }
+  after_destroy_commit { broadcast_refresh_to self }
 
   normalizes :name, with: ->(name) { name.strip }
 
