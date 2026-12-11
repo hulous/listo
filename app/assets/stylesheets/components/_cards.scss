@@ -1,0 +1,45 @@
+@use "../variables" as *;
+
+.card-list {
+  gap: $space;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.card {
+  align-items: center;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  display: flex;
+  justify-content: space-between;
+  gap: $space;
+  padding: $space;
+
+  &__title {
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 $space * 0.5;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: $color-border;
+
+  &--high {
+    background: $color-badge-high-bg;
+    color: $color-badge-high-text;
+  }
+
+  &--low {
+    background: $color-badge-low-bg;
+    color: $color-badge-low-text;
+  }
+}

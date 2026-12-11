@@ -1,13 +1,9 @@
 <% content_for(:title, t(".title")) %>
 
-<%= turbo_frame_tag(@task) do %>
+<%= turbo_frame_tag(@task, class: "container") do %>
+  <div class="page-header">
+    <h1><%= t(".title") %></h1>
+  </div>
   <%= render "form", task: @task %>
+  <%= link_to t("tasks.edit.back"), list_path(@list), class: "button button--secondary" %>
 <% end %>
-
-<%=
-  link_to(
-    t("tasks.edit.back"),
-    list_path(@list),
-    class: "list-form-page__back"
-  )
-%>

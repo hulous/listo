@@ -1,6 +1,6 @@
 <div id="flash" class="flash">
   <% flash.each do |type, message| %>
-    <div class="flash_message flash_message--<%= type %>" role="<%= type == "alert" ? "alert" : "status" %>">
+    <div class="flash__message flash__message--<%= type %>" role="<%= type == "alert" ? "alert" : "status" %>">
       <%= message %>
     </div>
   <% end %>

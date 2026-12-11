@@ -1,0 +1,67 @@
+@use "variables" as *;
+
+.container {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: $space * 1.5;
+}
+
+.navbar {
+  align-items: center;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  justify-content: space-between;
+  padding: $space * 0.75 $space * 1.5;
+
+  &__brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__links {
+    align-items: center;
+    display: flex;
+    gap: $space;
+  }
+
+  &__user {
+    color: $color-muted;
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+    }
+  }
+}
+
+.page-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space;
+  justify-content: space-between;
+  margin-bottom: $space;
+
+  h1 {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space * 0.5;
+    flex-wrap: wrap;
+  }
+}
+
+.welcome {
+  max-width: 40rem;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.empty-state {
+  color: $color-muted;
+  font-style: italic;
+}

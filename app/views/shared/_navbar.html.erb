@@ -5,10 +5,10 @@
     <% if user_signed_in? %>
       <span class="navbar__user"><%= current_user.email %></span>
       <%= link_to "Account", edit_user_registration_path, class: "navbar__link" %>
-      <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "navbar__button" %>
+      <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "button button--secondary" %>
     <% else %>
       <%= link_to "Sign in", new_user_session_path, class: "navbar__link" %>
-      <%= link_to "Sign up", new_user_registration_path, class: "navbar__button" %>
+      <%= link_to "Sign up", new_user_registration_path, class: "button" %>
     <% end %>
   </div>
 </nav>
