@@ -1,6 +1,9 @@
 class Task < ApplicationRecord
   belongs_to :list, touch: true
 
+  has_many :taggings, dependent: :delete_all
+  has_many :tags, through: :taggings
+
   enum :priority, {
     low: 0,
     normal: 1,
@@ -13,12 +16,18 @@ class Task < ApplicationRecord
   validates :title, presence: true, length: { maximum: 200 }
   validates :notes, length: { maximum: 5_000 }
 
+  validate :tag_names_are_valid
+
   before_create :assign_position
   before_save :sync_completed_at, if: :will_save_change_to_completed?
 
-  scope :incomplete, -> { where(completed: false) }
-  scope :done,       -> { where(completed: true) }
-  scope :ordered,    -> { order(:completed, priority: :desc, position: :asc, id: :asc) }
+  after_save :save_tag_names, if: -> { @tag_names }
+
+  scope :incomplete,  -> { where(completed: false) }
+  scope :done,        -> { where(completed: true) }
+  scope :ordered,     -> { order(:completed, priority: :desc, position: :asc, id: :asc) }
+  scope :tagged_with, ->(name) { where(id: Tagging.joins(:tag).where(tags: { name: name.to_s.downcase }).select(:task_id)) }
+  scope :search,      ->(query) { where("task.searchable @@websearch_to_tsquery('simple', ?)", query) }
 
   def toggle_completion!
     update!(completed: !completed)
@@ -59,6 +68,15 @@ class Task < ApplicationRecord
     move_to!(current_index + offset)
   end
 
+  # Tags as a comma separated string, for the form field.
+  def tag_list
+    (@tag_names || tags.map(&:name)).join(", ")
+  end
+
+  def tag_list=(value)
+    @tag_names = value.to_s.split(",").map{ |name| name.squish.downcase }.compact_blank.uniq
+  end
+
   private
 
   def assign_position
@@ -67,5 +85,21 @@ class Task < ApplicationRecord
 
   def sync_completed_at
     self.completed_at = completed ? Time.current : nil
+  end
+
+  def tag_names_are_valid
+    return unless @tag_names
+
+    errors.add(:tag_list, :too_many, count: 10)     if @tag_names.size > 10
+    errors.add(:tag_list, :too_long_tag, count: 30) if @tag_names.any? { |name| name.length > 30 }
+  end
+
+  # Find or create each tag in the list, then make the task's tags match exactly.
+  # create_or_find_by relies on the unique index, so two requests creating
+  # the same new tag at the same time cannot produce duplicates.
+  def save_tag_names
+    self.tags = @tag_names.map { |name| list.tags.create_or_find_by!(name: name) }
+
+    @tag_names = nil
   end
 end

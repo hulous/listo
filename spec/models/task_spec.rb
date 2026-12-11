@@ -113,4 +113,56 @@ RSpec.describe Task, type: :model do
       expect(build(:task, due_on: Date.current)).not_to be_overdue
     end
   end
+
+  describe "tags" do
+    it "normalizes and deduplicates tag names" do
+      task.tag_list = " Errands, HOME, errands "
+
+      expect(task.tag_list).to eq("errands, home")
+    end
+
+    it "saves tags and replaces existing tags" do
+      task.save!
+      task.update!(tag_list: " Errands, Home ")
+
+      expect(task.reload.tags.pluck(:name)).to contain_exactly("errands", "home")
+
+      task.update!(tag_list: "work")
+
+      expect(task.reload.tags.pluck(:name)).to eq(["work"])
+    end
+
+    it "rejects more than ten tags" do
+      task.tag_list = (1..11).map { |index| "tag#{index}" }.join(",")
+
+      expect(task).not_to be_valid
+      expect(task.errors[:tag_list]).to be_present
+    end
+
+    it "rejects tags longer than thirty characters" do
+      task.tag_list = "a" * 31
+
+      expect(task).not_to be_valid
+      expect(task.errors[:tag_list]).to be_present
+    end
+  end
+
+  describe "#move_by!" do
+    it "moves a task by the requested offset" do
+      first = create(:task, list: task.list, position: 1)
+      second = create(:task, list: task.list, position: 2)
+      third = create(:task, list: task.list, position: 3)
+
+      second.move_by!(1)
+
+      expect(task.list.tasks.ordered).to eq([ first, third, second ])
+    end
+
+    it "raises when the task is not in its list's task order" do
+      task.save!
+      allow(task.list.tasks.ordered).to receive(:ids).and_return([])
+
+      expect { task.move_by!(1) }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
 end

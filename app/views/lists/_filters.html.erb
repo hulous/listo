@@ -1,0 +1,37 @@
+<%=
+  form_with(
+    model: filter,
+    scope: :filter,
+    url: list_path(list),
+    method: :get,
+    class: "filters",
+    data: { turbo_action: "advance" }
+  ) do |form|
+%>
+  <div class="field field--grow">
+    <%= form.label :q, t(".search") %>
+    <%= form.search_field :q, placeholder: t(".search_placeholder") %>
+  </div>
+
+  <div class="field">
+    <%= form.label :tag, t(".tag") %>
+    <%= form.select :tag, tags.map(&:name), include_blank: t(".any_tag") %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, t(".status") %>
+    <%= form.select :status, TaskFilter::STATUSES.map { |s| [ t(".statuses.#{s}"), s ] } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due, t(".due") %>
+    <%= form.select :due, TaskFilter::DUE_OPTIONS.map { |d| [ t(".due_options.#{d}"), d ] } %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit t(".apply"), name: nil %>
+    <% if filter.active? %>
+      <%= link_to t(".clear"), list_path(list) %>
+    <% end %>
+  </div>
+<% end %>

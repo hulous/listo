@@ -14,6 +14,7 @@ en:
     actions:
       complete: Complete
       delete: Delete
+      edit: Edit
     edit:
       eyebrow: Task
       title: Edit task
@@ -28,10 +29,42 @@ en:
       notes: Notes
       due_on: Due date
       priority: Priority
+      tags: Tags (comma-separated)
     index:
       title: Tasks
       empty: No tasks yet.
+      no_matches: No tasks match the selected filters.
+      no_tasks: No tasks yet.
     priorities:
       low: Low
       normal: Normal
       high: High
+  lists:
+    show:
+      no_matches: No tasks match the selected filters.
+      no_tasks: No tasks yet.
+    filter:
+      search: Search
+      search_placeholder: Search tasks
+      tag: Tag
+      any_tag: Any tag
+      status: Status
+      statuses:
+        all: All
+        open: Open
+        done: Done
+      due: Due date
+      due_options:
+        any: Any date
+        overdue: Overdue
+        today: Today
+        week: This week
+        none: No due date
+      apply: Apply filters
+      clear: Clear filters
+  shared:
+    pagination:
+      label: Pagination
+      previous: Previous
+      next: Next
+      page_of: Page %{page} of %{total}

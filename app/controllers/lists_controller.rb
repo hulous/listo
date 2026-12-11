@@ -7,7 +7,14 @@ class ListsController < ApplicationController
   end
 
   def show
-    @tasks = @list.tasks.ordered
+    @filter = TaskFilter.from_params(params)
+    @pagination = Paginator.new(
+      @filter.apply(@list.tasks.ordered).includes(:tags),
+      page: params[:page]
+    )
+
+    @tasks = @pagination.records
+    @tags = @list.tags.alphabetical
     @new_task = Task.new(list: @list)
   end
 

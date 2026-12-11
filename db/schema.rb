@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_211211) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
     t.check_constraint "char_length(btrim(name::text)) >= 1 AND char_length(btrim(name::text)) <= 100", name: "lists_name_length"
   end
 
+  create_table "taggings", force: :cascade do |t|
+    t.bigint "task_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tag_id"], name: "index_taggings_on_tag_id"
+    t.index ["task_id", "tag_id"], name: "index_taggings_on_task_id_and_tag_id", unique: true
+    t.index ["task_id"], name: "index_taggings_on_task_id"
+  end
+
+  create_table "tags", force: :cascade do |t|
+    t.bigint "list_id", null: false
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "list_id, lower((name)::text)", name: "index_tags_on_list_id_and_lower_name", unique: true
+    t.index ["list_id"], name: "index_tags_on_list_id"
+    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 30", name: "tags_name_length"
+  end
+
   create_table "tasks", force: :cascade do |t|
     t.bigint "list_id", null: false
     t.string "title", null: false
@@ -35,8 +55,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", null: false
+    t.virtual "searchable", type: :tsvector, as: "to_tsvector('simple'::regconfig, (((COALESCE(title, ''::character varying))::text || ' '::text) || COALESCE(notes, ''::text)))", stored: true
     t.index ["due_on"], name: "index_tasks_on_due_on_incomplete", where: "(completed = false)"
     t.index ["list_id", "position"], name: "index_tasks_on_list_id_and_position", unique: true
+    t.index ["searchable"], name: "index_tasks_on_searchable", using: :gin
     t.check_constraint "char_length(btrim(title::text)) >= 1 AND char_length(btrim(title::text)) <= 200", name: "tasks_title_length"
     t.check_constraint "completed = (completed_at IS NOT NULL)", name: "tasks_completed_consistency"
     t.check_constraint "priority = ANY (ARRAY[0, 1, 2])", name: "tasks_priority_range"
@@ -55,5 +77,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_170433) do
   end
 
   add_foreign_key "lists", "users", column: "owner_id", on_delete: :cascade
+  add_foreign_key "taggings", "tags"
+  add_foreign_key "taggings", "tasks"
+  add_foreign_key "tags", "lists"
   add_foreign_key "tasks", "lists", on_delete: :cascade
 end

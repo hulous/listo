@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["item"]
+  static values = { offset: Number, default: 0 }
 
   connect() {
     this.draggedItem = null
@@ -42,7 +43,8 @@ export default class extends Controller {
       this.draggedItem,
       position < items.length ? items[position] : null
     )
-    this.persistPosition(this.draggedItem, (position > draggedIndex ? position - 1 : position) + 1)
+    const pagePosition = position > draggedIndex ? position - 1 : position
+    this.persistPosition(this.draggedItem, this.offsetValue + pagePosition + 1)
   }
 
   async persistPosition(item, position) {
