@@ -107,44 +107,6 @@
   margin-bottom: 2rem;
 }
 
-.list-form-page form {
-  max-width: 32rem;
-}
-
-.list-form__field {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.list-form__field label {
-  font-weight: 600;
-}
-
-.list-form__field input {
-  border: 1px solid $color-border;
-  border-radius: 0.4rem;
-  font: inherit;
-  padding: 0.7rem;
-}
-
-.list-form__errors {
-  background: $color-alert-background;
-  border-radius: 0.5rem;
-  color: $color-alert-text;
-  margin-bottom: 1.25rem;
-  padding: 1rem;
-}
-
-.list-form__errors p {
-  margin: 0;
-}
-
-.list-form__errors ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
 .list-form-page__back {
   display: inline-block;
   margin-top: 1.25rem;

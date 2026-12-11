@@ -1,0 +1,13 @@
+<% content_for(:title, t(".title")) %>
+
+<%= turbo_frame_tag(@task) do %>
+  <%= render "form", task: @task %>
+<% end %>
+
+<%=
+  link_to(
+    t("tasks.edit.back"),
+    list_path(@list),
+    class: "list-form-page__back"
+  )
+%>

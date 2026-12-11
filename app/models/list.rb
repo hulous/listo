@@ -1,5 +1,6 @@
 class List < ApplicationRecord
   belongs_to :owner, class_name: "User", inverse_of: :owned_lists
+  has_many :tasks, dependent: :delete_all
 
   normalizes :name, with: ->(name) { name.strip }
 

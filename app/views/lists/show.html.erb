@@ -6,4 +6,18 @@
     <%= button_to "Delete", list_path(@list), method: :delete, class: "lists-page__button lists-page__button--danger", form: { data: { turbo_confirm: "Delete this list?" } } %>
     <%= link_to "Back to lists", lists_path, class: "list-form-page__back" %>
   </div>
+  <section class="list-show__tasks">
+    <h2><%= t("tasks.index.title") %></h2>
+    <% if policy(@list).manage_tasks? %>
+      <%= render "tasks/form", list: @list, task: @new_task %>
+    <% end %>
+    
+    <div id="tasks">
+      <% @tasks.each do |task| %>
+        <%= render "tasks/task", task: task %>
+      <% end %>
+    </div>
+  </section>
+
+  <p><%= link_to(t(".back"), lists_path) %></p>
 </main>

@@ -3,7 +3,9 @@
 @use "devise";
 @use "navbar";
 @use "flash";
+@use "forms";
 @use "lists";
+@use "tasks";
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

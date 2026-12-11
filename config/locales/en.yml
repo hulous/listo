@@ -35,3 +35,27 @@ en:
       title: Listo
       heading: Listo
       tagline: Your todo lists, shared and in sync.
+  tasks:
+    actions:
+      complete: Complete
+      delete: Delete
+    edit:
+      eyebrow: Task
+      title: Edit task
+      back: Back to list
+    flash:
+      created: Task was successfully created.
+      updated: Task was successfully updated.
+      toggled: Task status was successfully updated.
+      deleted: Task was successfully deleted.
+    form:
+      title: Title
+      notes: Notes
+      due_on: Due date
+      priority: Priority
+    index:
+      title: Tasks
+    priorities:
+      low: Low
+      normal: Normal
+      high: High

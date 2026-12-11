@@ -12,6 +12,7 @@ RSpec.describe ListPolicy, type: :policy do
     expect(policy.create?).to be(true)
     expect(policy.update?).to be(true)
     expect(policy.destroy?).to be(true)
+    expect(policy.manage_tasks?).to be(true)
   end
 
   it "denies another user access" do
@@ -21,6 +22,7 @@ RSpec.describe ListPolicy, type: :policy do
     expect(other_user_policy.create?).to be(true)
     expect(other_user_policy.update?).to be(false)
     expect(other_user_policy.destroy?).to be(false)
+    expect(other_user_policy.manage_tasks?).to be(false)
   end
 
   describe "Scope" do

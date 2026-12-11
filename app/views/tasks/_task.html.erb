@@ -1,0 +1,54 @@
+<%= turbo_frame_tag(task, class: "task-frame") do %>
+  <article class="task <%= "task--completed" if task.completed? %> <%= "task--overdue" if task.overdue? %> ">
+
+    <% can_manage = policy(task).update? %>
+    <% completed = task.completed? %>
+    
+    <% if can_manage %>
+      <%=
+        button_to(
+          toggle_list_task_path(task.list, task),
+          method: :patch,
+          class: "task__toggle",
+          form: {
+            class: "task__toggle-form",
+            data: { turbo: false }
+          },
+          "aria-label": t(completed ? ".mark_completed" : ".mark_incomplete", title: task.title)
+        ) do
+      %>
+        <span class="task__checkbox"><%= "✓" if completed %></span>
+      <% end %>
+    <% else %>
+      <span class="task__checkbox"><%= "✓" if completed %></span>
+    <% end %>
+
+    <div class="task__body">
+      <span class="task__title"><%= task.title %></span>
+
+      <span class="task__meta">
+        <span class="badge badge--<%= task.priority %>">
+          <%= Task.human_attribute_name("priority.#{task.priority}")%>
+        </span>
+
+        <% if task.due_on %>
+          <span class="task__due">
+            <%= t(".due", date: l(task.due_on, format: :long)) %>
+          </span>
+        <% end %>
+      </span>
+
+      <% if task.notes.present? %>
+        <p class="task__notes"><%= task.notes %></p>
+      <% end %>
+    </div>
+
+    <% if can_manage %>
+      <div class="actions">
+        <%= link_to("Edit", edit_list_task_path(task.list, task)) %>
+        <%= button_to(t("tasks.actions.complete"), toggle_list_task_path(task.list, task), method: :patch) %>
+        <%= button_to(t("tasks.actions.delete"), list_task_path(task.list, task), method: :delete) %>
+      </div>
+    <% end %>
+  </article>
+<% end %>

@@ -6,7 +6,10 @@ class ListsController < ApplicationController
     @lists = policy_scope(List).alphabetical
   end
 
-  def show; end
+  def show
+    @tasks = @list.tasks.ordered
+    @new_task = Task.new(list: @list)
+  end
 
   def new
     @list = authorize(List.new)
@@ -22,7 +25,7 @@ class ListsController < ApplicationController
       return
     end
 
-    render(:new, status: :unprocessable_entity)
+    render(:new, status: :unprocessable_content)
   end
 
   def edit; end
@@ -34,7 +37,7 @@ class ListsController < ApplicationController
       return
     end
 
-    render(:edit, status: :unprocessable_entity)
+    render(:edit, status: :unprocessable_content)
   end
 
   def destroy
@@ -45,12 +48,12 @@ class ListsController < ApplicationController
 
   private
 
-  def list
+  def find_list
     policy_scope(List).find(params[:id])
   end
 
   def set_list
-    @list = authorize(list)
+    @list = authorize(find_list)
   end
 
   def list_params
