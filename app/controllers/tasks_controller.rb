@@ -1,6 +1,6 @@
 class TasksController < ApplicationController
   before_action :set_list
-  before_action :set_task, only: %i[edit update toggle destroy]
+  before_action :set_task, only: %i[edit update toggle move destroy]
 
   def create
     @task = authorize(@list.tasks.build(task_params))
@@ -32,6 +32,20 @@ class TasksController < ApplicationController
     @task.toggle_completion!
 
     redirect_to(@list, notice: t("tasks.flash.toggled"))
+  end
+
+  def move
+    case params[:direction]
+      when "up"   then @task.move_by!(-1)
+      when "down" then @task.move_by!(1)
+      else
+        @task.move_to!(params.require(:position).to_i - 1)
+    end
+
+    respond_to do |format|
+      format.html { redirect_to(@list, status: :see_other) }
+      format.json { head(:no_content) }
+    end
   end
 
   def destroy

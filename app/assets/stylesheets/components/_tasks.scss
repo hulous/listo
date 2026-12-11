@@ -7,6 +7,19 @@
   margin: $space * 1.5 0;
 }
 
+.task-frame {
+  display: block;
+}
+
+.task-frame[draggable="true"] {
+  touch-action: none;
+  user-select: none;
+
+  &:hover .task {
+    border-color: $color-primary;
+  }
+}
+
 // Hide the "no tasks" message as soon as the list contains a task.
 .tasks:has(.task) .empty-state {
   display: none;
@@ -20,6 +33,18 @@
   background: $color-surface;
   border: 1px solid $color-border;
   border-radius: $radius;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+
+  &:active,
+  &--dragging {
+    opacity: 0.6;
+    transform: scale(0.99);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
+  }
 
   &--completed .task__title {
     text-decoration: line-through;
@@ -79,4 +104,12 @@
     gap: $space * 0.5;
     align-items: center;
   }
+}
+
+.task-list > turbo-frame[draggable="true"] .task {
+  cursor: grab;
+}
+
+.task-list > turbo-frame[draggable="true"]:active .task {
+  cursor: grabbing;
 }

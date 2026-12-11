@@ -54,4 +54,47 @@ RSpec.describe "Tasks", type: :system do
     expect(page).not_to have_css("#task_#{task.id}")
     expect(page).not_to have_text("Temporary task")
   end
+
+  it "shows the empty state when a list has no tasks" do
+    visit list_path(list)
+
+    expect(page).to have_css(".tasks .empty-state")
+    expect(page).not_to have_css(".task")
+  end
+
+  it "renders task metadata and visual states" do
+    create(
+      :task,
+      list: list,
+      title: "Overdue completed task",
+      priority: :high,
+      due_on: Date.current - 1.day,
+      completed: true
+    )
+    create(
+      :task,
+      list: list,
+      title: "Overdue task",
+      due_on: Date.current - 1.day
+    )
+
+    visit list_path(list)
+
+    expect(page).to have_css(".task--completed .task__title", text: "Overdue completed task")
+    expect(page).to have_css(".task--completed .badge--high", text: "High")
+    expect(page).to have_css(".task--overdue .task__due")
+    expect(page).to have_css(".task__toggle[aria-label*='Overdue task']")
+  end
+
+  it "marks manageable tasks as draggable" do
+    task = create(:task, list: list)
+
+    visit list_path(list)
+
+    expect(page).to have_css(
+      "#task_#{task.id}[draggable='true'][data-sortable-target='item']"
+    )
+    expect(page).to have_css("#task_#{task.id} .task", style: /cursor:\s*grab/)
+  end
+
 end

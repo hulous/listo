@@ -17,6 +17,10 @@ class TaskPolicy < ApplicationPolicy
     list_policy.manage_tasks?
   end
 
+  def move?
+    list_policy.manage_tasks?
+  end
+
   private
 
   def list_policy

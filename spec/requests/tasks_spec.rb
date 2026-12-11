@@ -51,6 +51,21 @@ RSpec.describe "Tasks", type: :request do
     end
   end
 
+  describe "PATCH /lists/:list_id/tasks/:id/move" do
+    it "moves a task to the requested position" do
+      first = create(:task, list: list, position: 1)
+      second = create(:task, list: list, position: 2)
+
+      patch move_list_task_path(list, second),
+        params: { position: 1 },
+        as: :json
+
+      expect(response).to have_http_status(:no_content)
+      expect(second.reload.position).to eq(1)
+      expect(first.reload.position).to eq(2)
+    end
+  end
+
   describe "DELETE /lists/:list_id/tasks/:id" do
     it "deletes a task" do
       task = create(:task, list: list)
