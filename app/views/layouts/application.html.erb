@@ -27,9 +27,15 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flash" %>
 
-    <main class="container">
-      <%= yield %>
-    <main>
+    <div class="page-layout">
+      <main class="container">
+        <%= yield %>
+      </main>
+
+      <% if user_signed_in? %>
+        <%= render "shared/side_menu" %>
+      <% end %>
+    </div>
 
     <%= render "shared/footer" %>
   </body>

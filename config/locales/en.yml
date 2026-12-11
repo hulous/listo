@@ -66,6 +66,9 @@ en:
     footer:
       language: Language
     navbar:
+      lists: Lists
+      all_lists: All lists
+      new_list: New list
       account: Account
       api: API tokens
       sign_out: Sign out

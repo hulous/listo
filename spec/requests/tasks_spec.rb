@@ -17,6 +17,13 @@ RSpec.describe "Tasks", type: :request do
       expect(response).to redirect_to(list_path(list))
       expect(Task.last).to have_attributes(title: "Buy groceries", priority: "high", list: list)
     end
+
+    it "redirects with validation errors when creation fails" do
+      post list_tasks_path(list), params: { task: { title: "" } }
+
+      expect(response).to redirect_to(list_path(list))
+      expect(response).to have_http_status(:found)
+    end
   end
 
   describe "GET /lists/:list_id/tasks/:id/edit" do
@@ -37,6 +44,14 @@ RSpec.describe "Tasks", type: :request do
 
       expect(response).to redirect_to(list_path(list))
       expect(task.reload.title).to eq("Updated task")
+    end
+
+    it "renders the edit form when an update fails" do
+      task = create(:task, list: list)
+
+      patch list_task_path(list, task), params: { task: { title: "" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 
@@ -63,6 +78,30 @@ RSpec.describe "Tasks", type: :request do
       expect(response).to have_http_status(:no_content)
       expect(second.reload.position).to eq(1)
       expect(first.reload.position).to eq(2)
+    end
+
+    it "moves a task up and redirects for HTML requests" do
+      first = create(:task, list: list, position: 1)
+      second = create(:task, list: list, position: 2)
+
+      patch move_list_task_path(list, second), params: { direction: "up" }
+
+      expect(response).to redirect_to(list_path(list))
+      expect(second.reload.position).to eq(1)
+      expect(first.reload.position).to eq(2)
+    end
+
+    it "moves a task down" do
+      first = create(:task, list: list, position: 1)
+      second = create(:task, list: list, position: 2)
+
+      patch move_list_task_path(list, first),
+        params: { direction: "down" },
+        as: :json
+
+      expect(response).to have_http_status(:no_content)
+      expect(first.reload.position).to eq(2)
+      expect(second.reload.position).to eq(1)
     end
   end
 

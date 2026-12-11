@@ -13,6 +13,17 @@ RSpec.describe "Lists", type: :system do
     expect(page).to have_css("h1", text: "Lists")
     expect(page).to have_css("h2", text: "No lists yet")
     expect(page).to have_link("Create a list", href: new_list_path)
+    expect(page).to have_css("summary", text: "Lists")
+    expect(page).to have_link("All lists", href: lists_path)
+  end
+
+  it "provides direct links to accessible lists in the navbar" do
+    list = create(:list, owner: user, name: "Weekend errands")
+
+    visit list_path(list)
+
+    expect(page).to have_link("Weekend errands", href: list_path(list))
+    expect(page).to have_link("New list", href: new_list_path)
   end
 
   it "creates a list" do

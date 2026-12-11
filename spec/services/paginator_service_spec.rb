@@ -47,5 +47,20 @@ RSpec.describe PaginatorService do
       expect(last_page.previous_page).to eq(2)
       expect(last_page.next_page).to be_nil
     end
+
+    it "does not expose a previous page on the first page" do
+      first_page = described_class.new(scope, page: 1, per_page: 2)
+
+      expect(first_page.previous_page).to be_nil
+    end
+
+    it "reports a single page for an empty or short scope" do
+      short_scope = double("short scope", limit: limited_scope, count: 1)
+      single_page = described_class.new(short_scope, page: 1, per_page: 2)
+
+      expect(single_page).not_to be_many_pages
+      expect(single_page.total_pages).to eq(1)
+      expect(single_page.next_page).to be_nil
+    end
   end
 end

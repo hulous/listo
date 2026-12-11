@@ -1,0 +1,11 @@
+<% side_menu_lists = policy_scope(List).alphabetical %>
+<aside class="side-menu">
+  <nav aria-label="Site features">
+    <h2><%= t("shared.navbar.lists") %></h2>
+    <%= link_to t("shared.navbar.all_lists"), lists_path, class: "navbar__list-link" %>
+    <% side_menu_lists.each do |list| %>
+      <%= link_to list.name, list_path(list), class: "navbar__list-link" %>
+    <% end %>
+    <%= link_to t("shared.navbar.new_list"), new_list_path, class: "navbar__list-link navbar__list-link--new" %>
+  </nav>
+</aside>

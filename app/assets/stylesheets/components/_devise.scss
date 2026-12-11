@@ -1,8 +1,8 @@
 @use "variables" as *;
 
 form[action*="/users"] {
-  width: min(100% - #{$space * 2}, 28rem);
-  margin: $space * 3 auto;
+  // width: min(100% - #{$space * 2}, 28rem);
+  // margin: $space * 3 auto;
   max-width: 28rem;
 
   label {

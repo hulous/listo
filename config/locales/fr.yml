@@ -66,6 +66,9 @@ fr:
     footer:
       language: Langue
     navbar:
+      lists: Listes
+      all_lists: Toutes les listes
+      new_list: Nouvelle liste
       account: Compte
       api: Jetons API
       sign_out: Se déconnecter

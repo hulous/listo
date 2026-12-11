@@ -41,6 +41,13 @@ RSpec.describe "ApiTokens", type: :request do
       expect(response.body).to include(I18n.t("api_tokens.create.created"))
       expect(response.body).to include("listo_")
     end
+
+    it "renders the form when the token name is invalid" do
+      post api_tokens_path, params: { api_token: { name: "" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include(I18n.t("api_tokens.index.title"))
+    end
   end
 
   describe "DELETE /settings/api_tokens/:id" do

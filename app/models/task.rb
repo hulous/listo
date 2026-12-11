@@ -80,7 +80,7 @@ class Task < ApplicationRecord
   end
 
   def tag_list=(value)
-    @tag_names = value.to_s.split(",").map{ |name| name.squish.downcase }.compact_blank.uniq
+    @tag_names = value.to_s.split(",").map { |name| name.squish.downcase }.compact_blank.uniq
   end
 
   private

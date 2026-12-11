@@ -1,15 +1,21 @@
-<nav class="navbar">
+<header class="navbar">
   <%= link_to("Listo", root_path, class: "navbar__brand") %>
 
-  <div class="navbar__links">
-    <% if user_signed_in? %>
-      <span class="navbar__user"><%= current_user.email %></span>
-      <%= link_to(t(".account"), edit_user_registration_path) %>
-      <%= link_to(t(".api"), api_tokens_path) %>
-      <%= button_to(t(".sign_out"), destroy_user_session_path, method: :delete, class: "button button--link") %>
-    <% else %>
-      <%= link_to(t(".sign_in"), new_user_session_path) %>
-      <%= link_to(t(".sign_up"), new_user_registration_path) %>
-    <% end %>
-  </div>
-</nav>
+  <% if user_signed_in? %>
+    <nav class="navbar__account" aria-label="Account">
+      <div class="navbar__links">
+        <span class="navbar__user"><%= current_user.email %></span>
+        <%= link_to(t(".account"), edit_user_registration_path) %>
+        <%= link_to(t(".api"), api_tokens_path) %>
+        <%= button_to(t(".sign_out"), destroy_user_session_path, method: :delete, class: "button button--link") %>
+      </div>
+    </nav>
+  <% else %>
+    <nav class="navbar__account" aria-label="Account">
+      <div class="navbar__links">
+        <%= link_to(t(".sign_in"), new_user_session_path) %>
+        <%= link_to(t(".sign_up"), new_user_registration_path) %>
+      </div>
+    </nav>
+  <% end %>
+</header>

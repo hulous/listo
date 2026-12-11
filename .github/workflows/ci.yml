@@ -127,3 +127,17 @@ jobs:
             ${{ github.workspace }}/tmp/screenshots
             ${{ github.workspace }}/tmp/capybara
           if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build development image
+        run: docker compose build
