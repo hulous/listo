@@ -131,6 +131,55 @@ components:
 security:
 - bearerAuth: []
 paths:
+  "/api/v1/lists":
+    get:
+      summary: List accessible lists
+      tags:
+      - Lists
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: lists returned
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/PaginatedLists"
+    post:
+      summary: Create a list
+      tags:
+      - Lists
+      parameters: []
+      responses:
+        '201':
+          description: list created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/List"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - list
+              properties:
+                list:
+                  type: object
+                  required:
+                  - name
+                  properties:
+                    name:
+                      type: string
+        required: true
   "/api/v1/lists/{id}":
     parameters:
     - name: id
@@ -138,13 +187,6 @@ paths:
       required: true
       schema:
         type: integer
-    delete:
-      summary: Delete a list
-      tags:
-      - Lists
-      responses:
-        '204':
-          description: list deleted
     patch:
       summary: Update a list
       tags:
@@ -181,6 +223,13 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/List"
+    delete:
+      summary: Delete a list
+      tags:
+      - Lists
+      responses:
+        '204':
+          description: list deleted
   "/api/v1/lists/{list_id}/tasks/{id}":
     parameters:
     - name: list_id
@@ -245,37 +294,6 @@ paths:
       required: true
       schema:
         type: integer
-    get:
-      summary: List tasks
-      tags:
-      - Tasks
-      parameters:
-      - name: page
-        in: query
-        required: false
-        schema:
-          type: integer
-      - name: filter[status]
-        in: query
-        required: false
-        enum:
-        - open
-        - completed
-        schema:
-          type: string
-        description: ":\n * `open` \n * `completed` \n "
-      - name: filter[q]
-        in: query
-        required: false
-        schema:
-          type: string
-      responses:
-        '200':
-          description: tasks returned
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/PaginatedTasks"
     post:
       summary: Create a task
       tags:
@@ -318,52 +336,34 @@ paths:
                     tag_list:
                       type: string
         required: true
-  "/api/v1/lists":
-    post:
-      summary: Create a list
-      tags:
-      - Lists
-      parameters: []
-      responses:
-        '201':
-          description: list created
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    "$ref": "#/components/schemas/List"
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-              - list
-              properties:
-                list:
-                  type: object
-                  required:
-                  - name
-                  properties:
-                    name:
-                      type: string
-        required: true
     get:
-      summary: List accessible lists
+      summary: List tasks
       tags:
-      - Lists
+      - Tasks
       parameters:
       - name: page
         in: query
         required: false
         schema:
           type: integer
+      - name: filter[status]
+        in: query
+        required: false
+        enum:
+        - open
+        - completed
+        schema:
+          type: string
+        description: ":\n * `open` \n * `completed` \n "
+      - name: filter[q]
+        in: query
+        required: false
+        schema:
+          type: string
       responses:
         '200':
-          description: lists returned
+          description: tasks returned
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/PaginatedLists"
+                "$ref": "#/components/schemas/PaginatedTasks"

@@ -13,7 +13,7 @@ RSpec.describe "Lists", type: :system do
     expect(page).to have_css("h1", text: "Lists")
     expect(page).to have_css("h2", text: "No lists yet")
     expect(page).to have_link("Create a list", href: new_list_path)
-    expect(page).to have_css("summary", text: "Lists")
+    expect(page).to have_css(".side-menu h2", text: "Lists")
     expect(page).to have_link("All lists", href: lists_path)
   end
 
@@ -28,7 +28,7 @@ RSpec.describe "Lists", type: :system do
 
   it "creates a list" do
     visit lists_path
-    click_link "New list"
+    within(".side-menu") { click_link "New list" }
     fill_in "Name", with: "Weekend errands"
     click_button "Create List"
 
