@@ -101,4 +101,28 @@ The CI test job prepares the test database and runs the same RSpec suite with
 
 The main [Dockerfile](Dockerfile) is the production image used by Kamal. It is separate from [Dockerfile.dev](Dockerfile.dev), which is used by the local Docker Compose development setup.
 
-Configure the production database password with `LISTO_DATABASE_PASSWORD` and provide the Rails master key through the deployment environment. Do not commit `.env.local`, `config/master.key`, or other credentials.
+Kamal is installed through the `kamal` gem and is invoked with `bin/kamal`. The
+default deployment publishes `ghcr.io/hulous/listo` and deploys the `web` role
+to the host in `KAMAL_HOST`.
+
+Before the first deployment, configure a GitHub Container Registry token and the
+production database password in the shell that runs Kamal:
+
+```bash
+export KAMAL_HOST=your-server.example.com
+export KAMAL_REGISTRY_USERNAME=hulous
+export KAMAL_REGISTRY_PASSWORD=your-github-token
+export LISTO_DATABASE_PASSWORD=your-database-password
+bin/kamal setup
+bin/kamal deploy
+```
+
+The token needs package read/write permission. `bin/kamal setup` installs
+Docker, prepares the server, and starts the application; it does not provision
+a PostgreSQL server. Point `DATABASE_HOST` at an existing PostgreSQL instance
+or add a managed database before deploying. To use another image registry,
+set `KAMAL_REGISTRY_SERVER` and `KAMAL_IMAGE`.
+
+Provide the Rails master key through the deployment environment or the
+versioned `.kamal/secrets` adapter. Do not commit `.env.local`,
+`config/master.key`, registry tokens, or database passwords.
