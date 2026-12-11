@@ -1,5 +1,9 @@
 # Production checklist
 
+The operational procedures referenced here are documented in
+[docs/OPERATIONS.md](OPERATIONS.md). This checklist is intentionally
+deployment-agnostic; the default deployment path remains Kamal.
+
 Tick every item before opening Listo to real users. Each line names the
 chapter that explains it.
 

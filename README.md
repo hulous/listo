@@ -10,6 +10,12 @@ PostgreSQL, Hotwire, and a JSON API.
 See the [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md) for the current
 direction and release history.
 
+Technical documentation:
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Operations, backups, and upgrades](docs/OPERATIONS.md)
+- [Accessibility checklist](docs/ACCESSIBILITY.md)
+
 ## Requirements
 
 - Ruby 3.4.13
@@ -141,6 +147,8 @@ before `1.0.0`.
 - Production deployment requires an existing PostgreSQL service; Kamal does not
   provision one automatically.
 - There is no hosted demo instance yet.
+- Automated browser accessibility assertions are not yet part of CI; see the
+  [accessibility checklist](docs/ACCESSIBILITY.md).
 
 ## Production and deployment
 
