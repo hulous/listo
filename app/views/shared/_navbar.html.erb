@@ -3,6 +3,17 @@
 
   <div class="navbar__links">
     <% if user_signed_in? %>
+      <% navbar_lists = policy_scope(List).alphabetical %>
+      <details class="navbar__lists">
+        <summary><%= t(".lists") %></summary>
+        <div class="navbar__lists-menu">
+          <%= link_to t(".all_lists"), lists_path, class: "navbar__list-link" %>
+          <% navbar_lists.each do |list| %>
+            <%= link_to list.name, list_path(list), class: "navbar__list-link" %>
+          <% end %>
+          <%= link_to t(".new_list"), new_list_path, class: "navbar__list-link navbar__list-link--new" %>
+        </div>
+      </details>
       <span class="navbar__user"><%= current_user.email %></span>
       <%= link_to(t(".account"), edit_user_registration_path) %>
       <%= link_to(t(".api"), api_tokens_path) %>
