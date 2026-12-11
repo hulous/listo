@@ -1,6 +1,8 @@
 en:
   app:
     name: Listo
+  rate_limit:
+    exceeded: Too many attempts. Please wait a few minutes and try again.
   date:
     formats:
       default: "%m/%d/%Y"
@@ -69,6 +71,11 @@ en:
       sign_out: Sign out
       sign_in: Sign in
       sign_up: Sign up
+  errors:
+    not_found:
+      title: This page doesn't exist
+      explanation: The page you are looking for could not be found.
+      back: Back to the home page
   tasks:
     task:
       mark_completed: "Mark as complete: %{title}"

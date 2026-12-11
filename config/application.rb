@@ -28,7 +28,7 @@ module Listo
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    config.autoload_lib(ignore: %w[assets tasks logging])
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -38,6 +38,7 @@ module Listo
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
     config.time_zone = ENV.fetch("TIME_ZONE", "UTC")
+    config.action_dispatch.default_headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
 
     # Don't generate system test files.
     config.generators.system_tests = nil

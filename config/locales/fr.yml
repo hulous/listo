@@ -1,6 +1,8 @@
 fr:
   app:
     name: Listo
+  rate_limit:
+    exceeded: Trop de tentatives. Veuillez patienter quelques minutes puis réessayer.
   date:
     formats:
       default: "%d/%m/%Y"
@@ -69,6 +71,11 @@ fr:
       sign_out: Se déconnecter
       sign_in: Se connecter
       sign_up: Créer un compte
+  errors:
+    not_found:
+      title: Cette page n’existe pas
+      explanation: La page que vous recherchez est introuvable.
+      back: Retour à l’accueil
   tasks:
     task:
       mark_completed: "Marquer comme terminée : %{title}"

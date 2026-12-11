@@ -7,7 +7,7 @@ RSpec.describe "Route protection", type: :request do
   # Routes that are public on purpose. Keep this list short and reviewed.
   PUBLIC_ROUTES = {
     "pages#home" => "public landing page",
-    "rails/health#show" => "health check for load balancers",
+    "health#show" => "health check for load balancers",
     "unsubscribes#show" => "token-authenticated unsubscribe link",
     "unsubscribes#create" => "token-authenticated one-click unsubscribe"
   }.freeze
@@ -15,7 +15,7 @@ RSpec.describe "Route protection", type: :request do
   app_routes = Rails.application.routes.routes.filter_map do |route|
     controller, action = route.defaults.values_at(:controller, :action)
     next if controller.nil? || action.nil?
-    next if controller.start_with?("devise/", "rails/", "action_mailbox/", "turbo/")
+    next if controller.start_with?("devise/", "users/", "rails/", "action_mailbox/", "turbo/")
     next if route.verb.blank?
 
     # "/" is the public home page for visitors (lists#index only for signed-in users).

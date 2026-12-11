@@ -25,7 +25,7 @@ make build
 make up
 ```
 
-The Rails application is available at [http://localhost:3001](http://localhost:3001). PostgreSQL is exposed on port `5434` for connections from the host.
+The Rails application is available at [http://localhost:3007](http://localhost:3007). PostgreSQL is exposed on port `5437` for connections from the host.
 
 The web container automatically runs `db:prepare` when the Rails server starts.
 To follow its logs:
@@ -77,6 +77,11 @@ The local Rails server uses the default PostgreSQL connection settings from `con
 
 ## Testing
 
+The test environment uses a separate PostgreSQL database that is recreated before
+the Docker test command runs. Test emails are kept in memory, background jobs are
+collected instead of being executed, and strict-loading violations raise errors.
+When running in CI, Rails eager-loads the application before the suite starts.
+
 Run the RSpec suite locally:
 
 ```bash
@@ -89,8 +94,35 @@ Or run it in Docker:
 make tests
 ```
 
+The CI test job prepares the test database and runs the same RSpec suite with
+`RAILS_ENV=test`.
+
 ## Production and deployment
 
 The main [Dockerfile](Dockerfile) is the production image used by Kamal. It is separate from [Dockerfile.dev](Dockerfile.dev), which is used by the local Docker Compose development setup.
 
-Configure the production database password with `LISTO_DATABASE_PASSWORD` and provide the Rails master key through the deployment environment. Do not commit `.env.local`, `config/master.key`, or other credentials.
+Kamal is installed through the `kamal` gem and is invoked with `bin/kamal`. The
+default deployment publishes `ghcr.io/hulous/listo` and deploys the `web` role
+to the host in `KAMAL_HOST`.
+
+Before the first deployment, configure a GitHub Container Registry token and the
+production database password in the shell that runs Kamal:
+
+```bash
+export KAMAL_HOST=your-server.example.com
+export KAMAL_REGISTRY_USERNAME=hulous
+export KAMAL_REGISTRY_PASSWORD=your-github-token
+export LISTO_DATABASE_PASSWORD=your-database-password
+bin/kamal setup
+bin/kamal deploy
+```
+
+The token needs package read/write permission. `bin/kamal setup` installs
+Docker, prepares the server, and starts the application; it does not provision
+a PostgreSQL server. Point `DATABASE_HOST` at an existing PostgreSQL instance
+or add a managed database before deploying. To use another image registry,
+set `KAMAL_REGISTRY_SERVER` and `KAMAL_IMAGE`.
+
+Provide the Rails master key through the deployment environment or the
+versioned `.kamal/secrets` adapter. Do not commit `.env.local`,
+`config/master.key`, registry tokens, or database passwords.
