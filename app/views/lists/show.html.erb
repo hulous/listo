@@ -1,0 +1,41 @@
+<main class="container">
+  <% turbo_refreshes_with(method: :morph, scroll: :preserve) %>
+  <%= turbo_stream_from @list %>
+
+  <div class="page-header">
+    <h1><%= @list.name %></h1>
+    <div class="page-header__actions">
+      <%= link_to "Edit", edit_list_path(@list), class: "button" %>
+      <%= button_to "Delete", list_path(@list), method: :delete, class: "button button--danger", form: { data: { turbo_confirm: "Delete this list?" } } %>
+      <%= link_to "Back to lists", lists_path, class: "button button--secondary" %>
+    </div>
+  </div>
+
+  <%= render "filters", list: @list, filter: @filter, tags: @tags %>
+
+  <section class="tasks">
+    <h2><%= t("tasks.index.title") %></h2>
+    <% if policy(@list).manage_tasks? %>
+      <%= render "tasks/form", list: @list, task: @new_task %>
+    <% end %>
+    
+    <div id="tasks" class="task-list"
+      <% if policy(@list).manage_tasks? && !@filter.active? %>
+        data-controller="sortable"
+        data-sortable-offset-value="<%= @pagination.offset %>"
+        data-action="dragstart->sortable#dragstart dragover->sortable#dragover drop->sortable#drop dragend->sortable#dragend"
+      <% end %>
+    >
+      <% @tasks.each do |task| %>
+        <%= render "tasks/task", task: task %>
+      <% end %>
+
+      <% if @tasks.empty? %>
+        <p class="empty-state"><%= t(@filter.active? ? ".no_matches" : ".no_tasks") %></p>
+
+        <% render "shared/pagination", pagination: @pagination, params_for_page: { filter: @filter.to_params } %>
+      <% end %>
+    </div>
+  </section>
+
+</main>

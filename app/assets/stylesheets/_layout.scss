@@ -1,0 +1,247 @@
+@use "variables" as *;
+
+@media (max-width: $breakpoint-md) {
+  .page-layout {
+    display: block;
+  }
+
+  .side-menu {
+    padding: $space $space 0;
+  }
+}
+
+.container {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: $space * 1.5;
+}
+
+.page-layout {
+  display: flex;
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.side-menu {
+  flex: 0 0 13rem;
+  padding: $space * 1.5 0 $space * 1.5 $space;
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 0 0 $space * 0.5;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: $space * 0.15;
+  }
+
+  .navbar__list-link {
+    color: $color-muted;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-primary-dark;
+    }
+  }
+}
+
+.navbar {
+  align-items: center;
+  background: rgba($color-surface, 0.94);
+  border-bottom: 1px solid rgba($color-primary, 0.12);
+  box-shadow: 0 0.35rem 1.25rem rgba($color-text, 0.06);
+  display: flex;
+  gap: $space;
+  justify-content: space-between;
+  padding: $space * 0.85 max($space, calc((100% - 56rem) / 2 + #{$space * 1.5}));
+
+  &__brand {
+    align-items: center;
+    color: $color-text;
+    display: inline-flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.03em;
+
+    &::before {
+      background: $color-primary;
+      border-radius: 0.2rem;
+      box-shadow: 0.3rem 0.25rem 0 rgba($color-primary, 0.2);
+      content: "";
+      height: 0.7rem;
+      margin-right: 0.65rem;
+      transform: rotate(-8deg);
+      width: 0.7rem;
+    }
+
+    &:hover {
+      color: $color-primary-dark;
+    }
+  }
+
+  &__links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space * 0.25;
+    justify-content: flex-end;
+
+    > a,
+    > form .button--link {
+      border-radius: 999px;
+      color: $color-muted;
+      font-size: 0.9rem;
+      padding: $space * 0.4 $space * 0.65;
+      text-decoration: none;
+      transition: background-color 120ms ease, color 120ms ease;
+
+      &:hover {
+        background: rgba($color-primary, 0.08);
+        color: $color-primary-dark;
+      }
+    }
+  }
+
+  &__lists {
+    position: relative;
+
+    summary {
+      border-radius: 999px;
+      color: $color-muted;
+      cursor: pointer;
+      font-size: 0.9rem;
+      list-style: none;
+      padding: $space * 0.4 $space * 0.65;
+      transition: background-color 120ms ease, color 120ms ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        border-bottom: 1px solid currentColor;
+        border-right: 1px solid currentColor;
+        content: "";
+        display: inline-block;
+        height: 0.4rem;
+        margin-left: 0.35rem;
+        transform: rotate(45deg) translateY(-0.15rem);
+        width: 0.4rem;
+      }
+    }
+
+    &[open] summary::after {
+      transform: rotate(225deg) translateY(-0.15rem);
+    }
+
+    &[open] summary {
+      background: rgba($color-primary, 0.1);
+      color: $color-primary-dark;
+    }
+  }
+
+  &__lists-menu {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 10%);
+    display: flex;
+    flex-direction: column;
+    min-width: 13rem;
+    padding: $space * 0.35;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 10;
+  }
+
+  &__list-link {
+    border-radius: $radius * 0.75;
+    padding: $space * 0.5 $space * 0.65;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-background;
+    }
+
+    &--new {
+      border-top: 1px solid $color-border;
+      border-radius: 0;
+      margin-top: $space * 0.25;
+      padding-top: $space * 0.75;
+    }
+  }
+
+  &__user {
+    border-left: 1px solid $color-border;
+    color: $color-muted;
+    font-size: 0.8rem;
+    margin-left: $space * 0.25;
+    max-width: 13rem;
+    overflow: hidden;
+    padding-left: $space * 0.75;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+    }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    align-items: flex-start;
+    padding-left: $space;
+    padding-right: $space;
+  }
+}
+
+.page-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space;
+  justify-content: space-between;
+  margin-bottom: $space;
+
+  h1 {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space * 0.5;
+    flex-wrap: wrap;
+  }
+}
+
+.list-section {
+  margin-top: $space * 1.5;
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 $space * 0.75;
+  }
+}
+
+.welcome {
+  max-width: 40rem;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.empty-state {
+  color: $color-muted;
+  font-style: italic;
+}
+
+.footer {
+  padding: $space * 2 $space;
+  text-align: center;
+  font-size: 0.9rem;
+  color: $color-muted;
+}

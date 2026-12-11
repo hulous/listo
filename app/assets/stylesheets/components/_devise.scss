@@ -1,0 +1,20 @@
+@use "variables" as *;
+
+form[action*="/users"] {
+  // width: min(100% - #{$space * 2}, 28rem);
+  // margin: $space * 3 auto;
+  max-width: 28rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  input[type="checkbox"] {
+    accent-color: $color-primary;
+    margin-inline-end: $space * 0.5;
+  }
+
+  .actions {
+    margin-block: $space * 1.5;
+  }
+}

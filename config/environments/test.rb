@@ -6,6 +6,9 @@
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Lazy-loading an association on a strict_loading record is a bug: fail loudly.
+  config.active_record.action_on_strict_loading_violation = :raise
+
   # While tests run files are not watched, reloading is not necessary.
   config.enable_reloading = false
 
@@ -20,7 +23,7 @@ Rails.application.configure do
 
   # Show full error reports.
   config.consider_all_requests_local = true
-  config.cache_store = :null_store
+  config.cache_store = :memory_store
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.
   config.action_dispatch.show_exceptions = :rescuable
@@ -47,4 +50,7 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Enqueued jobs are collected, not run, unless a spec asks otherwise.
+  config.active_job.queue_adapter = :test
 end

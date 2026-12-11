@@ -1,6 +1,15 @@
-<% content_for(:title, t(".title")) %>
+<% content_for :title, "Listo" %>
 
-<main class="welcome">
-  <h1><%= t(".heading") %></h1>
+<section class="welcome">
+  <h1>Listo</h1>
   <p><%= t(".tagline") %></p>
-</main>
+
+  <% if user_signed_in? %>
+    <p><%= t(".signed_in_as_html", email: tag.strong(current_user.email)) %></p>
+  <% else %>
+    <p>
+      <%= link_to(t(".create_account"), new_user_registration_path, class: "button") %>
+      <%= link_to(t(".sign_in"), new_user_session_path) %>
+    </p>
+  <% end %>
+</section>

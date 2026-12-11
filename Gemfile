@@ -18,6 +18,12 @@ gem "stimulus-rails"
 gem "dartsass-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+gem "rswag-api"
+gem "rswag-ui"
+
+# Authentication and internationalized Devise messages
+gem "devise"
+gem "devise-i18n"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -39,6 +45,9 @@ gem "kamal", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
+# Authorization tool
+gem "pundit", "~> 2.5"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -54,9 +63,30 @@ group :development, :test do
 
   # RSpec testing framework for Rails
   gem "rspec-rails", require: false
+  gem "rswag-specs", require: false
+  gem "shoulda-matchers", require: false
+  gem "rails-controller-testing"
+
+  # Fixtures and factories for tests
+  gem "factory_bot_rails"
+  gem "ffaker"
+
+  # Feature and system testing
+  ## TEMP: Chrome 158 fix (teamcapybara/capybara#2865), PR #2867 not yet released.
+  # Revert to `gem "capybara"` once a release includes it.
+  gem "capybara", github: "dpalmerlumint/capybara", ref: "17a4a92880abd4aa526a440a8e9c8e233629215e"
+  gem "selenium-webdriver"
+
+  # Code coverage analysis
+  gem "simplecov", require: false
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Open delivered emails in the browser during development
+  gem "letter_opener"
 end
+
+gem "rails-i18n", "~> 8.1"

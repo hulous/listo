@@ -1,0 +1,12 @@
+<%= form_with model: list, class: "form list-form" do |form| %>
+  <%= render "shared/form_errors", record: list %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, autofocus: true, required: true, maxlength: 100 %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button button--primary" %>
+  </div>
+<% end %>

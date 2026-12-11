@@ -1,37 +1,225 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
   app:
     name: Listo
+  rate_limit:
+    exceeded: Too many attempts. Please wait a few minutes and try again.
+  date:
+    formats:
+      default: "%m/%d/%Y"
+      short: "%b %d"
+      long: "%B %-d, %Y"
+    month_names:
+      - ~
+      - January
+      - February
+      - March
+      - April
+      - May
+      - June
+      - July
+      - August
+      - September
+      - October
+      - November
+      - December
+    abbr_month_names:
+      - ~
+      - Jan
+      - Feb
+      - Mar
+      - Apr
+      - May
+      - Jun
+      - Jul
+      - Aug
+      - Sep
+      - Oct
+      - Nov
+      - Dec
+  time:
+    formats:
+      default: "%m/%d/%Y %H:%M"
+      short: "%b %d %H:%M"
+      long: "%B %-d, %Y at %H:%M"
+  helpers:
+    submit:
+      create: Create
+      update: Update
+      list:
+        create: Create List
+        update: Update List
+      task:
+        create: Create Task
+        update: Update Task
+    select:
+      prompt: Please select
   pages:
     home:
       title: Listo
       heading: Listo
       tagline: Your todo lists, shared and in sync.
+      signed_in_as_html: "Signed in as %{email}"
+      create_account: Create an account
+      sign_in: Sign in
+  shared:
+    cancel: Cancel
+    footer:
+      language: Language
+    navbar:
+      lists: Lists
+      all_lists: All lists
+      new_list: New list
+      account: Account
+      api: API tokens
+      sign_out: Sign out
+      sign_in: Sign in
+      sign_up: Sign up
+  errors:
+    not_found:
+      title: This page doesn't exist
+      explanation: The page you are looking for could not be found.
+      back: Back to the home page
+  tasks:
+    task:
+      mark_completed: "Mark as complete: %{title}"
+      mark_incomplete: "Mark as incomplete: %{title}"
+      due: Due %{date}
+    actions:
+      complete: Complete
+      delete: Delete
+      edit: Edit
+    edit:
+      eyebrow: Task
+      title: Edit task
+      back: Back to list
+    flash:
+      created: Task was successfully created.
+      updated: Task was successfully updated.
+      toggled: Task status was successfully updated.
+      deleted: Task was successfully deleted.
+    form:
+      title: Title
+      notes: Notes
+      due_on: Due date
+      priority: Priority
+      tags: Tags (comma-separated)
+    index:
+      title: Tasks
+      empty: No tasks yet.
+      no_matches: No tasks match the selected filters.
+      no_tasks: No tasks yet.
+    priorities:
+      low: Low
+      normal: Normal
+      high: High
+  activerecord:
+    attributes:
+      list:
+        name: Name
+      task:
+        title: Title
+        notes: Notes
+        due_on: Due date
+        tag_list: Tags
+        priority:
+          high: High
+          low: Low
+          normal: Normal
+      api_token:
+        name: Name
+        created_at: Created
+        last_used_at: Last used
+      user:
+        email: Email address
+        password: Password
+        password_confirmation: Password confirmation
+        remember_me: Remember me
+        locale: Language
+        reminders_enabled: Receive reminder emails
+    errors:
+      models:
+        list:
+          attributes:
+            name:
+              blank: can't be blank
+        task:
+          attributes:
+            title:
+              blank: can't be blank
+  lists:
+    index:
+      eyebrow: Your workspace
+      title: Lists
+      new: New list
+      owned: Your lists
+      shared: Shared with you
+      no_lists: No lists yet
+      empty_description: Create your first list to get organized.
+      create: Create a list
+    show:
+      no_matches: No tasks match the selected filters.
+      no_tasks: No tasks yet.
+    filter:
+      search: Search
+      search_placeholder: Search tasks
+      tag: Tag
+      any_tag: Any tag
+      status: Status
+      statuses:
+        all: All
+        open: Open
+        done: Done
+      due: Due date
+      due_options:
+        any: Any date
+        overdue: Overdue
+        today: Today
+        week: This week
+        none: No due date
+      apply: Apply filters
+      clear: Clear filters
+  memberships:
+    create:
+      shared: List shared successfully.
+    update:
+      updated: Member role updated successfully.
+    destroy:
+      left: You left %{list}.
+      removed: Member removed successfully.
+  unsubscribes:
+    show:
+      title: Unsubscribe from reminders
+      explanation: Stop receiving reminder emails for %{email}?
+      confirm: Unsubscribe
+    create:
+      done: You have been unsubscribed from reminder emails.
+    invalid: This unsubscribe link is invalid or has expired.
+  reminder_mailer:
+    due_tomorrow:
+      subject:
+        one: "%{count} task due tomorrow"
+        other: "%{count} tasks due tomorrow"
+      heading: Tasks due on %{date}
+      why: You are receiving this email because reminders are enabled for your account.
+      unsubscribe: Unsubscribe from reminders
+  api_tokens:
+    create:
+      created: API token created successfully.
+    destroy:
+      revoked: API token revoked successfully.
+    index:
+      title: API tokens
+      intro_html: "Create a personal access token to use the %{docs} API."
+      copy_now: Copy this token now. It will not be shown again.
+      name_placeholder: "e.g. Local development"
+      create: Create token
+      actions: Actions
+      never: Never
+      revoke: Revoke
+      revoke_named: "Revoke API token %{name}"
+      confirm_revoke: Are you sure you want to revoke this token?
+    pagination:
+      label: Pagination
+      previous: Previous
+      next: Next
+      page_of: Page %{page} of %{total}

@@ -1,0 +1,7 @@
+<div id="flash" class="flash">
+  <% flash.to_hash.slice("notice", "alert").each do |type, message| %>
+    <div class="flash__message flash__message--<%= type %>" role="<%= type == "alert" ? "alert" : "status" %>">
+      <%= message %>
+    </div>
+  <% end %>
+</div>

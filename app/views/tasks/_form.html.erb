@@ -1,0 +1,38 @@
+<% form_id = task.new_record? ? "new_task_form" : dom_id(task, :form) -%> 
+
+<%= form_with(model: [task.list, task], id: form_id, class: "form task-form") do |form| %>
+  <%= render "shared/form_errors", record: task %>
+
+  <div class="field">
+    <%= form.label :title, t("tasks.form.title") %>
+    <%= form.text_field :title, autofocus: true, required: true, maxlength: 200 %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_on, t("tasks.form.due_on") %>
+    <%= form.date_field :due_on %>
+  </div>
+
+  <div class="field">
+    <%= form.label :priority, t("tasks.form.priority") %>
+    <%= form.select :priority, Task.priorities.keys.map { |priority| [ t("tasks.priorities.#{priority}"), priority ] } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :tag_list, t("tasks.form.tags") %>
+    <%= form.text_field :tag_list %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, t("tasks.form.notes") %>
+    <%= form.text_area :notes, rows: 2, maxlength: 5_000 %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button button--primary" %>
+
+    <% if task.persisted? %>
+      <%= link_to(t("shared.cancel"), task.list) %>
+    <% end %>
+  </div>
+<% end %>

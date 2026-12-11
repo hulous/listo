@@ -1,0 +1,8 @@
+# Default reviewers for the repository.
+* @hulous
+
+# Changes in these areas can affect deployments, data, or public contracts.
+/config/ @hulous
+/db/ @hulous
+/app/controllers/api/ @hulous
+/swagger/ @hulous

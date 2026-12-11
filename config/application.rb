@@ -23,12 +23,12 @@ module Listo
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
     config.i18n.default_locale = :en
-    config.i18n.available_locales = %i[ en ]
+    config.i18n.available_locales = %i[ en fr ]
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    config.autoload_lib(ignore: %w[assets tasks logging])
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -37,8 +37,18 @@ module Listo
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    config.time_zone = ENV.fetch("TIME_ZONE", "UTC")
+    config.action_dispatch.default_headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Generators create Rspec specs (and factory bot factories)
+    config.generators do |generator|
+      generator.test_framework :rspec, fixtures: false, view_specs: false, routing_specs: false
+    end
+
+    # Log (rather than raise) lazy loads on strict_loading records while developing.
+    config.active_record.action_on_strict_loading_violation = :log
   end
 end

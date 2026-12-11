@@ -1,0 +1,46 @@
+@use "../variables" as *;
+
+.sharing {
+  display: grid;
+  gap: $space * 1.5;
+
+  &__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space;
+    justify-content: space-between;
+  }
+
+  &__form {
+    align-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space;
+  }
+
+  &__members {
+    display: grid;
+    gap: $space * 0.5;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__member {
+    align-items: center;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space;
+    justify-content: space-between;
+    padding: $space * 0.75 $space;
+  }
+
+  &__role {
+    color: $color-muted;
+    font-size: 0.875rem;
+  }
+}

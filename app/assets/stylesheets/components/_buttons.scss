@@ -1,0 +1,60 @@
+@use "sass:color";
+@use "../variables" as *;
+
+.button,
+input[type="submit"] {
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: $color-primary;
+  color: $color-white;
+  cursor: pointer;
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  padding: $space * 0.5 $space;
+
+  &:hover {
+    background: $color-primary-dark;
+    color: $color-white;
+  }
+}
+
+.button--secondary {
+  background: $color-surface;
+  border-color: $color-border;
+  color: $color-text;
+
+  &:hover {
+    background: $color-background;
+    color: $color-text;
+  }
+}
+
+.button--danger {
+  background: $color-danger;
+
+  &:hover {
+    background: color.adjust($color-danger, $lightness: -8%);
+  }
+}
+
+// Looks like a link, behaves like a button (used by button_to for DELETE).
+.button--link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-primary;
+  font-weight: normal;
+  text-decoration: underline;
+
+  &:hover {
+    background: none;
+    color: $color-primary-dark;
+  }
+}
+
+// button_to wraps its button in a form; keep it inline.
+form.button_to {
+  display: inline;
+}

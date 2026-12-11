@@ -1,12 +1,10 @@
-
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  margin: 0;
-  color: #1f2937
-}
-
-.welcome {
-  max-width: 40rem;
-  margin: 4rem auto;
-  text-align: center;
-}
+@use "base";
+@use "layout";
+@use "components/buttons";
+@use "components/forms";
+@use "components/flash";
+@use "components/cards";
+@use "components/tasks";
+@use "components/filters";
+@use "components/devise";
+@use "components/sharing";

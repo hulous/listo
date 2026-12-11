@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
     <title><%= content_for(:title) || t("app.name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,19 @@
   </head>
 
   <body>
-    <%= yield %>
+    <%= render "shared/navbar" %>
+    <%= render "shared/flash" %>
+
+    <div class="page-layout">
+      <main class="container">
+        <%= yield %>
+      </main>
+
+      <% if user_signed_in? %>
+        <%= render "shared/side_menu" %>
+      <% end %>
+    </div>
+
+    <%= render "shared/footer" %>
   </body>
 </html>
