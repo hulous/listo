@@ -54,6 +54,20 @@ group :development, :test do
 
   # RSpec testing framework for Rails
   gem "rspec-rails", require: false
+  gem "rails-controller-testing"
+
+  # Fixtures and factories for tests
+  gem "factory_bot_rails"
+  gem "ffaker"
+
+  # Feature and system testing
+  ## TEMP: Chrome 158 fix (teamcapybara/capybara#2865), PR #2867 not yet released.
+  # Revert to `gem "capybara"` once a release includes it.
+  gem "capybara", github: "dpalmerlumint/capybara", ref: "17a4a92880abd4aa526a440a8e9c8e233629215e"
+  gem "selenium-webdriver"
+
+  # Code coverage analysis
+  gem "simplecov", require: false
 end
 
 group :development do
