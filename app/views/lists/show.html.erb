@@ -1,0 +1,9 @@
+<main class="list-show">
+  <p class="lists-page__eyebrow">List</p>
+  <h1><%= @list.name %></h1>
+  <div class="list-show__actions">
+    <%= link_to "Edit", edit_list_path(@list), class: "lists-page__button lists-page__button--primary" %>
+    <%= button_to "Delete", list_path(@list), method: :delete, class: "lists-page__button lists-page__button--danger", form: { data: { turbo_confirm: "Delete this list?" } } %>
+    <%= link_to "Back to lists", lists_path, class: "list-form-page__back" %>
+  </div>
+</main>

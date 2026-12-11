@@ -3,6 +3,12 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
   subject(:user) { build(:user) }
 
+  describe "database" do
+    it { is_expected.to have_db_column(:email).of_type(:string).with_options(null: false, default: "") }
+    it { is_expected.to have_db_column(:encrypted_password).of_type(:string).with_options(null: false, default: "") }
+    it { is_expected.to have_db_index(:email).unique }
+  end
+
   describe "Devise modules" do
     it "supports the authentication features used by the application" do
       expect(described_class.devise_modules).to include(
@@ -15,7 +21,28 @@ RSpec.describe User, type: :model do
     end
   end
 
+  describe "associations" do
+    it { is_expected.to have_many(:owned_lists).class_name("List").with_foreign_key("owner_id").inverse_of(:owner).dependent(:destroy) }
+
+    it "destroys owned lists when destroyed" do
+      user.save!
+      create(:list, owner: user)
+
+      expect { user.destroy! }.to change(List, :count).by(-1)
+    end
+  end
+
   describe "validations" do
+    it { is_expected.to validate_presence_of(:email) }
+    it { is_expected.to validate_uniqueness_of(:email).case_insensitive }
+
+    it "rejects invalid email addresses" do
+      user.email = FFaker::Lorem.word
+
+      expect(user).not_to be_valid
+      expect(user.errors[:email]).to include("is invalid")
+    end
+
     it "is valid with a unique email and password" do
       expect(user).to be_valid
     end
@@ -28,7 +55,7 @@ RSpec.describe User, type: :model do
     end
 
     it "requires a valid email format" do
-      user.email = "not-an-email"
+      user.email = FFaker::Lorem.word
 
       expect(user).not_to be_valid
       expect(user.errors[:email]).to be_present

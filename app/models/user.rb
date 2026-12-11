@@ -7,4 +7,10 @@ class User < ApplicationRecord
     :recoverable,
     :rememberable,
     :validatable
+
+  has_many :owned_lists,
+    class_name: "List",
+    foreign_key: :owner_id,
+    inverse_of: :owner,
+    dependent: :destroy
 end

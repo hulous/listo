@@ -1,0 +1,26 @@
+<main class="lists-page">
+  <div class="lists-page__header">
+    <div>
+      <p class="lists-page__eyebrow">Your workspace</p>
+      <h1>Lists</h1>
+    </div>
+    <%= link_to "New list", new_list_path, class: "lists-page__button lists-page__button--primary" %>
+  </div>
+
+  <% if @lists.any? %>
+    <ul class="lists-grid">
+      <% @lists.each do |list| %>
+        <li class="list-card">
+          <%= link_to list.name, list_path(list), class: "list-card__link" %>
+          <%= link_to "View", list_path(list), class: "list-card__action" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="lists-empty">
+      <h2>No lists yet</h2>
+      <p>Create your first list to get organized.</p>
+      <%= link_to "Create a list", new_list_path, class: "lists-page__button lists-page__button--primary" %>
+    </div>
+  <% end %>
+</main>
