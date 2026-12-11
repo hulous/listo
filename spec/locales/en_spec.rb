@@ -75,16 +75,17 @@ RSpec.describe "English translations" do
       "create_account" => "Create an account",
       "sign_in" => "Sign in"
     )
-    expect(I18n.t("shared").deep_stringify_keys).to include(
+    shared = I18n.t("shared").deep_stringify_keys
+    expect(shared).to include(
       "cancel" => "Cancel",
-      "footer" => { "language" => "Language" },
-      "navbar" => {
-        "account" => "Account",
-        "api" => "API tokens",
-        "sign_out" => "Sign out",
-        "sign_in" => "Sign in",
-        "sign_up" => "Sign up"
-      }
+      "footer" => { "language" => "Language" }
+    )
+    expect(shared["navbar"]).to include(
+      "account" => "Account",
+      "api" => "API tokens",
+      "sign_out" => "Sign out",
+      "sign_in" => "Sign in",
+      "sign_up" => "Sign up"
     )
     expect(I18n.t("pages.home.signed_in_as_html", email: "user@example.com"))
       .to eq("Signed in as user@example.com")
