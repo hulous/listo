@@ -1,0 +1,122 @@
+---
+openapi: 3.0.1
+info:
+  title: Listo API
+  version: v1
+  description: Manage lists and tasks with a Listo personal access token.
+servers:
+- url: "{protocol}://{host}"
+  variables:
+    protocol:
+      default: http
+      enum:
+      - http
+      - https
+    host:
+      default: localhost:3000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Listo API token
+security:
+- bearerAuth: []
+paths:
+  "/api/v1/lists":
+    get:
+      tags:
+      - Lists
+      summary: List accessible lists
+      responses:
+        '200':
+          description: lists returned
+    post:
+      tags:
+      - Lists
+      summary: Create a list
+      responses:
+        '201':
+          description: list created
+  "/api/v1/lists/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      tags:
+      - Lists
+      summary: Show a list
+      responses:
+        '200':
+          description: list returned
+    patch:
+      tags:
+      - Lists
+      summary: Update a list
+      responses:
+        '200':
+          description: list updated
+    delete:
+      tags:
+      - Lists
+      summary: Delete a list
+      responses:
+        '204':
+          description: list deleted
+  "/api/v1/lists/{list_id}/tasks":
+    parameters:
+    - name: list_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      tags:
+      - Tasks
+      summary: List tasks
+      responses:
+        '200':
+          description: tasks returned
+    post:
+      tags:
+      - Tasks
+      summary: Create a task
+      responses:
+        '201':
+          description: task created
+  "/api/v1/lists/{list_id}/tasks/{id}":
+    parameters:
+    - name: list_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      tags:
+      - Tasks
+      summary: Show a task
+      responses:
+        '200':
+          description: task returned
+    patch:
+      tags:
+      - Tasks
+      summary: Update a task
+      responses:
+        '200':
+          description: task updated
+    delete:
+      tags:
+      - Tasks
+      summary: Delete a task
+      responses:
+        '204':
+          description: task deleted
