@@ -4,7 +4,7 @@ class ListMembership < ApplicationRecord
 
   enum :role, {
     viewer: 0,
-    editor: 1,
+    editor: 1
   }, default: :viewer, validate: true
 
   # A member promoted to editor sees the task form appear without reloading.

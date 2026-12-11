@@ -96,5 +96,4 @@ RSpec.describe "Tasks", type: :system do
     )
     expect(page).to have_css("#task_#{task.id} .task.task--manageable")
   end
-
 end

@@ -36,9 +36,9 @@ class TasksController < ApplicationController
 
   def move
     case params[:direction]
-      when "up"   then @task.move_by!(-1)
-      when "down" then @task.move_by!(1)
-      else
+    when "up"   then @task.move_by!(-1)
+    when "down" then @task.move_by!(1)
+    else
         @task.move_to!(params.require(:position).to_i - 1)
     end
     respond_to do |format|

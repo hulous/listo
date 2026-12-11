@@ -19,7 +19,6 @@ RSpec.describe "List memberships", type: :request do
       expect(response).to redirect_to(list_path(list))
       expect(list.memberships.last).to have_attributes(user: member, role: "editor")
     end
-
   end
 
   describe "PATCH /lists/:list_id/memberships/:id" do

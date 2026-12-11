@@ -20,8 +20,8 @@ RSpec.describe "Listo API v1", type: :request do
       consumes "application/json"
       produces "application/json"
       parameter name: :list, in: :body, required: true, schema: {
-        type: :object, required: ["list"], properties: {
-          list: { type: :object, required: ["name"], properties: { name: { type: :string } } }
+        type: :object, required: [ "list" ], properties: {
+          list: { type: :object, required: [ "name" ], properties: { name: { type: :string } } }
         }
       }
       response(201, "list created") do
@@ -56,7 +56,7 @@ RSpec.describe "Listo API v1", type: :request do
       tags "Lists"
       consumes "application/json"
       parameter name: :list, in: :body, required: true, schema: {
-        type: :object, required: ["list"], properties: {
+        type: :object, required: [ "list" ], properties: {
           list: { type: :object, properties: { name: { type: :string } } }
         }
       }
@@ -106,8 +106,8 @@ RSpec.describe "Listo API v1", type: :request do
         consumes "application/json"
         produces "application/json"
         parameter name: :task, in: :body, required: true, schema: {
-          type: :object, required: ["task"], properties: {
-            task: { type: :object, required: ["title"], properties: {
+          type: :object, required: [ "task" ], properties: {
+            task: { type: :object, required: [ "title" ], properties: {
               title: { type: :string }, notes: { type: :string }, due_on: { type: :string, format: :date },
               priority: { type: :string }, completed: { type: :boolean }, tag_list: { type: :string }
             } }
@@ -147,7 +147,7 @@ RSpec.describe "Listo API v1", type: :request do
         tags "Tasks"
         consumes "application/json"
         parameter name: :task, in: :body, required: true, schema: {
-          type: :object, required: ["task"], properties: {
+          type: :object, required: [ "task" ], properties: {
             task: { type: :object, properties: { title: { type: :string }, completed: { type: :boolean } } }
           }
         }

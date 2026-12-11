@@ -131,7 +131,7 @@ RSpec.describe Task, type: :model do
 
       task.update!(tag_list: "work")
 
-      expect(task.reload.tags.pluck(:name)).to eq(["work"])
+      expect(task.reload.tags.pluck(:name)).to eq([ "work" ])
     end
 
     it "rejects more than ten tags" do

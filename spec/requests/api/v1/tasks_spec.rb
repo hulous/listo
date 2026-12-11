@@ -15,7 +15,7 @@ RSpec.describe "API v1 tasks", type: :request do
         headers: headers
 
       expect(response).to have_http_status(:ok)
-      expect(json["data"].pluck("title")).to eq(["Open"])
+      expect(json["data"].pluck("title")).to eq([ "Open" ])
       expect(json["meta"]).to include("page" => 1)
     end
   end

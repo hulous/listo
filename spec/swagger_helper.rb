@@ -10,10 +10,10 @@ RSpec.configure do |config|
         version: "v1",
         description: "Manage lists and tasks with a Listo personal access token."
       },
-      servers: [{ url: "{protocol}://{host}", variables: {
+      servers: [ { url: "{protocol}://{host}", variables: {
         protocol: { default: "http", enum: %w[http https] },
         host: { default: "localhost:3000" }
-      } }],
+      } } ],
       components: {
         securitySchemes: {
           bearerAuth: { type: :http, scheme: :bearer, bearerFormat: "Listo API token" }
@@ -21,7 +21,7 @@ RSpec.configure do |config|
         schemas: {
           Error: {
             type: :object,
-            required: ["error"],
+            required: [ "error" ],
             properties: { error: { type: :string }, detail: { type: :string } }
           },
           List: {
@@ -72,7 +72,7 @@ RSpec.configure do |config|
           }
         }
       },
-      security: [{ bearerAuth: [] }],
+      security: [ { bearerAuth: [] } ],
       paths: {}
     }
   }
