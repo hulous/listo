@@ -7,7 +7,7 @@ RSpec.describe "Route protection", type: :request do
   # Routes that are public on purpose. Keep this list short and reviewed.
   PUBLIC_ROUTES = {
     "pages#home" => "public landing page",
-    "rails/health#show" => "health check for load balancers",
+    "health#show" => "health check for load balancers",
     "unsubscribes#show" => "token-authenticated unsubscribe link",
     "unsubscribes#create" => "token-authenticated one-click unsubscribe"
   }.freeze

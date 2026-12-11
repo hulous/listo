@@ -13,6 +13,8 @@ class MembershipsController < ApplicationController
   def create
     membership = authorize(@list.memberships.build(membership_params))
 
+    Rails.event.notify("list.shared", list_id: @list.id, member_id: membership.user_id, role: membership.role)
+
     if membership.save
       redirect_to(list_path(@list), notice: t(".shared"))
 

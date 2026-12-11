@@ -130,4 +130,240 @@ components:
           type: integer
 security:
 - bearerAuth: []
-paths: {}
+paths:
+  "/api/v1/lists/{list_id}/tasks/{id}":
+    parameters:
+    - name: list_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    delete:
+      summary: Delete a task
+      tags:
+      - Tasks
+      responses:
+        '204':
+          description: task deleted
+    patch:
+      summary: Update a task
+      tags:
+      - Tasks
+      parameters: []
+      responses:
+        '200':
+          description: task updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - task
+              properties:
+                task:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    completed:
+                      type: boolean
+        required: true
+    get:
+      summary: Show a task
+      tags:
+      - Tasks
+      responses:
+        '200':
+          description: task returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/Task"
+  "/api/v1/lists/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    delete:
+      summary: Delete a list
+      tags:
+      - Lists
+      responses:
+        '204':
+          description: list deleted
+    patch:
+      summary: Update a list
+      tags:
+      - Lists
+      parameters: []
+      responses:
+        '200':
+          description: list updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - list
+              properties:
+                list:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+        required: true
+    get:
+      summary: Show a list
+      tags:
+      - Lists
+      responses:
+        '200':
+          description: list returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/List"
+  "/api/v1/lists/{list_id}/tasks":
+    parameters:
+    - name: list_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: List tasks
+      tags:
+      - Tasks
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: filter[status]
+        in: query
+        required: false
+        enum:
+        - open
+        - completed
+        schema:
+          type: string
+        description: ":\n * `open` \n * `completed` \n "
+      - name: filter[q]
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: tasks returned
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/PaginatedTasks"
+    post:
+      summary: Create a task
+      tags:
+      - Tasks
+      parameters: []
+      responses:
+        '201':
+          description: task created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/Task"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - task
+              properties:
+                task:
+                  type: object
+                  required:
+                  - title
+                  properties:
+                    title:
+                      type: string
+                    notes:
+                      type: string
+                    due_on:
+                      type: string
+                      format: date
+                    priority:
+                      type: string
+                    completed:
+                      type: boolean
+                    tag_list:
+                      type: string
+        required: true
+  "/api/v1/lists":
+    get:
+      summary: List accessible lists
+      tags:
+      - Lists
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: lists returned
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/PaginatedLists"
+    post:
+      summary: Create a list
+      tags:
+      - Lists
+      parameters: []
+      responses:
+        '201':
+          description: list created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/List"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - list
+              properties:
+                list:
+                  type: object
+                  required:
+                  - name
+                  properties:
+                    name:
+                      type: string
+        required: true

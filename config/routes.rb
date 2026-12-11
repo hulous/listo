@@ -35,7 +35,7 @@ Rails.application.routes.draw do
     end
   end
 
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "up" => "health#show", as: :rails_health_check
 
   # One-click unsubscribe from reminder emails (token-based, no sign-in).
   get  "unsubscribe/:token" => "unsubscribes#show", as: :unsubscribe
