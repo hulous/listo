@@ -5,6 +5,7 @@ return if Rails.env.production?
 ada = User.find_or_create_by!(email: "ada@example.com") do |user|
   user.password = "correct horse battery"
 end
+
 grace = User.find_or_create_by!(email: "grace@example.com") do |user|
   user.password = "correct horse battery"
   user.locale = "fr"
