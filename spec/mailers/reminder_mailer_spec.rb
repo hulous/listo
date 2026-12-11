@@ -15,6 +15,12 @@ RSpec.describe ReminderMailer, type: :mailer do
     it "renders the body" do
       expect(mail.body.encoded).to include(task.title)
     end
+
+    it "does not deliver mail when no tasks remain" do
+      task.destroy!
+
+      expect(mail.message).to be_a(ActionMailer::Base::NullMail)
+    end
   end
 
 end

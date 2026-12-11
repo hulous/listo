@@ -19,6 +19,7 @@ RSpec.describe "List memberships", type: :request do
       expect(response).to redirect_to(list_path(list))
       expect(list.memberships.last).to have_attributes(user: member, role: "editor")
     end
+
   end
 
   describe "PATCH /lists/:list_id/memberships/:id" do
@@ -42,6 +43,17 @@ RSpec.describe "List memberships", type: :request do
       }.to change(ListMembership, :count).by(-1)
 
       expect(response).to redirect_to(list_path(list))
+    end
+
+    it "redirects a member to their lists when they leave" do
+      membership = create(:list_membership, list: list, user: member)
+      sign_out owner
+      sign_in member
+
+      delete list_membership_path(list, membership)
+
+      expect(response).to redirect_to(lists_path)
+      expect(response).to have_http_status(:see_other)
     end
   end
 

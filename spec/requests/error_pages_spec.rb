@@ -12,6 +12,17 @@ RSpec.describe "Error pages", type: :request do
     expect(response.body).to include("Cette page n’existe pas", 'class="navbar"')
   end
 
+  it "returns an empty 404 response for non-HTML requests" do
+    user = create(:user)
+    list = create(:list_membership, user: user).list
+    sign_in user
+
+    get edit_list_path(list), as: :json
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to be_empty
+  end
+
   it "ships a static 404 page for errors raised outside controllers" do
     page = Rails.public_path.join("404.html").read
 
