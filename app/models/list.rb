@@ -18,6 +18,19 @@ class List < ApplicationRecord
     return if user.nil?
     return :owner if owner_id == user.id
 
-    memberships.find_by(user: user)&.role&.to_sym
+    @roles ||= {}
+    return @roles[user.id] if @roles.key?(user.id)
+
+    membership = nil
+    membership = memberships.find { |m| m.user_id == user.id } if memberships.loaded?
+    membership = membership || memberships.find_by(user: user)
+
+    @roles[user.id] = membership&.role&.to_sym
+  end
+
+  def reload(*)
+    @roles = nil
+
+    super
   end
 end

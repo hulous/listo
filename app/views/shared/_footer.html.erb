@@ -1,0 +1,7 @@
+<footer class="footer">
+  <nav aria-label="<%= t(".language") %>">
+    <%= link_to_unless I18n.locale == :en, "English", url_for(locale: "en"), lang: "en" %>
+    ·
+    <%= link_to_unless I18n.locale == :fr, "Français", url_for(locale: "fr"), lang: "fr" %>
+  </nav>
+</footer>

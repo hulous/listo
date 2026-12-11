@@ -23,7 +23,7 @@ module Listo
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
     config.i18n.default_locale = :en
-    config.i18n.available_locales = %i[ en ]
+    config.i18n.available_locales = %i[ en fr ]
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -46,5 +46,8 @@ module Listo
     config.generators do |generator|
       generator.test_framework :rspec, fixtures: false, view_specs: false, routing_specs: false
     end
+
+    # Log (rather than raise) lazy loads on strict_loading records while developing.
+    config.active_record.action_on_strict_loading_violation = :log
   end
 end

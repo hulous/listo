@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include Pundit::Authorization
+  include Localization
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -32,6 +33,6 @@ class ApplicationController < ActionController::Base
 
   # Let users change their reminder preference on the Devise account page.
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :reminders_enabled ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :reminders_enabled, :locale ])
   end
 end

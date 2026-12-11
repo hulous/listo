@@ -74,3 +74,10 @@
   color: $color-muted;
   font-style: italic;
 }
+
+.footer {
+  padding: $space * 2 $space;
+  text-align: center;
+  font-size: 0.9rem;
+  color: $color-muted;
+}

@@ -1,3 +1,4 @@
 --require spec_helper
+--require rails
 --require rswag/specs
 --format Rswag::Specs::SwaggerFormatter

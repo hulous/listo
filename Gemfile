@@ -88,3 +88,5 @@ group :development do
   # Open delivered emails in the browser during development
   gem "letter_opener"
 end
+
+gem "rails-i18n", "~> 8.1"

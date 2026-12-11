@@ -10,9 +10,11 @@ class ReminderMailer < ApplicationMailer
     headers["List-Unsubscribe"] = "<#{@unsubscribe_url}>"
     headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
 
-    mail(
-      to: @user.email,
-      subject: t(".subject", count: @tasks.size)
-    )
+    I18n.with_locale(@user.locale) do
+      mail(
+        to: @user.email,
+        subject: t(".subject", count: @tasks.size)
+      )
+    end
   end
 end

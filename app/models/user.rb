@@ -17,6 +17,8 @@ class User < ApplicationRecord
   # It has no expiry date but stops working as soon as reminders_enabled changes.
   generates_token_for(:unsubscribe) { reminders_enabled }
 
+  validates :locale, inclusion: { in: ->(_) { I18n.available_locales.map(&:to_s) } }
+
   scope :with_reminders, -> { where(reminders_enabled: true) }
 
   # Open tasks due on 'date' in lists this user owns or edits (viewer only read).

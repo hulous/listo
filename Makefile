@@ -91,7 +91,7 @@ fasterer: ## Run project fasterer
 
 # tests
 tests: ## Run test locally in web container (with failfast and code coverage option)
-	$(CONTAINER_APP_MANAGER) compose run -e COVERAGE=true -e RAILS_ENV=test --rm $(WEB_CONTAINER_NAME) bundle exec rspec
+	$(CONTAINER_APP_MANAGER) compose run -e COVERAGE=true -e RAILS_ENV=test --rm $(WEB_CONTAINER_NAME) sh -c 'bundle exec rails db:reset && bundle exec rspec'
 
 # Kamal container tools
 prod_logs: ## Follow logs for main hosts

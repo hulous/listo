@@ -5,7 +5,7 @@ class Api::V1::TasksController < Api::V1::BaseController
   # GET /api/v1/lists/:list_id/tasks?filter[status]=open&filter[q]=milk&page=2
   def index
     scope = TaskFilterService.from_params(params).call(policy_scope(@list.tasks).ordered)
-    @tasks = paginate(scope.includes(:tags))
+    @tasks = paginate(scope.includes(:tags).strict_loading)
   end
 
   # GET /api/v1/lists/:list_id/tasks/:id

@@ -37,9 +37,9 @@ RSpec.describe User, type: :model do
     describe ".with_reminders" do
       it "returns users with reminders enabled" do
         enabled = create(:user, reminders_enabled: true)
-        create(:user, reminders_enabled: false)
+        disabled = create(:user, reminders_enabled: false)
 
-        expect(described_class.with_reminders).to contain_exactly(enabled)
+        expect(described_class.where(id: [ enabled.id, disabled.id ]).with_reminders).to contain_exactly(enabled)
       end
     end
 

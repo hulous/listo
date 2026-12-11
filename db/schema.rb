@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_173459) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_225000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,6 +99,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_173459) do
     t.datetime "updated_at", null: false
     t.boolean "reminders_enabled", default: true, null: false
     t.date "last_reminder_on"
+    t.string "locale", default: "en", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -107,8 +108,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_173459) do
   add_foreign_key "list_memberships", "lists", on_delete: :cascade
   add_foreign_key "list_memberships", "users", on_delete: :cascade
   add_foreign_key "lists", "users", column: "owner_id", on_delete: :cascade
-  add_foreign_key "taggings", "tags"
-  add_foreign_key "taggings", "tasks"
-  add_foreign_key "tags", "lists"
+  add_foreign_key "taggings", "tags", on_delete: :cascade
+  add_foreign_key "taggings", "tasks", on_delete: :cascade
+  add_foreign_key "tags", "lists", on_delete: :cascade
   add_foreign_key "tasks", "lists", on_delete: :cascade
 end

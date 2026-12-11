@@ -29,12 +29,12 @@ RSpec.describe "Authentication", type: :system do
   it "rejects invalid credentials" do
     create(:user, email: "member@example.com", password: "password")
 
-    visit new_user_session_path
+    visit new_user_session_path(locale: :en)
     fill_in "Email", with: "member@example.com"
     fill_in "Password", with: "incorrect"
     click_button "Log in"
 
-    expect(page).to have_text("Invalid email or password.")
+    expect(page).to have_text("Invalid email address or password.")
     expect(page).to have_link("Sign in")
   end
 

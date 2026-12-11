@@ -60,4 +60,30 @@ RSpec.describe List, type: :model do
       expect(owner.owned_lists.alphabetical.first).to eq(first)
     end
   end
+
+  describe "db check" do
+    it "returns the role of each kind of user" do
+      editor = create(:list_membership, :editor, list: list).user
+      viewer = create(:list_membership, list: list).user
+
+      expect(list.role_for(list.owner)).to eq(:owner)
+      expect(list.role_for(editor)).to eq(:editor)
+      expect(list.role_for(viewer)).to eq(:viewer)
+      expect(list.role_for(create(:user))).to be_nil
+      expect(list.role_for(nil)).to be_nil
+    end
+
+    it "asks the database once per user, however often it is called" do
+      viewer = create(:list_membership, list: list).user
+      list.reload
+
+      queries = 0
+      counter = ->(*, payload) { queries += 1 unless payload[:name] == "SCHEMA" }
+      ActiveSupport::Notifications.subscribed(counter, "sql.active_record") do
+        5.times { list.role_for(viewer) }
+      end
+
+      expect(queries).to eq(1)
+    end
+  end
 end

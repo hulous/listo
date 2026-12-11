@@ -1,11 +1,74 @@
 en:
   app:
     name: Listo
+  date:
+    formats:
+      default: "%m/%d/%Y"
+      short: "%b %d"
+      long: "%B %-d, %Y"
+    month_names:
+      - ~
+      - January
+      - February
+      - March
+      - April
+      - May
+      - June
+      - July
+      - August
+      - September
+      - October
+      - November
+      - December
+    abbr_month_names:
+      - ~
+      - Jan
+      - Feb
+      - Mar
+      - Apr
+      - May
+      - Jun
+      - Jul
+      - Aug
+      - Sep
+      - Oct
+      - Nov
+      - Dec
+  time:
+    formats:
+      default: "%m/%d/%Y %H:%M"
+      short: "%b %d %H:%M"
+      long: "%B %-d, %Y at %H:%M"
+  helpers:
+    submit:
+      create: Create
+      update: Update
+      list:
+        create: Create List
+        update: Update List
+      task:
+        create: Create Task
+        update: Update Task
+    select:
+      prompt: Please select
   pages:
     home:
       title: Listo
       heading: Listo
       tagline: Your todo lists, shared and in sync.
+      signed_in_as_html: "Signed in as %{email}"
+      create_account: Create an account
+      sign_in: Sign in
+  shared:
+    cancel: Cancel
+    footer:
+      language: Language
+    navbar:
+      account: Account
+      api: API tokens
+      sign_out: Sign out
+      sign_in: Sign in
+      sign_up: Sign up
   tasks:
     task:
       mark_completed: "Mark as complete: %{title}"
@@ -41,13 +104,38 @@ en:
       high: High
   activerecord:
     attributes:
+      list:
+        name: Name
       task:
+        title: Title
+        notes: Notes
+        due_on: Due date
+        tag_list: Tags
         priority:
           high: High
+          low: Low
+          normal: Normal
       api_token:
         name: Name
         created_at: Created
         last_used_at: Last used
+      user:
+        email: Email address
+        password: Password
+        password_confirmation: Password confirmation
+        remember_me: Remember me
+        locale: Language
+        reminders_enabled: Receive reminder emails
+    errors:
+      models:
+        list:
+          attributes:
+            name:
+              blank: can't be blank
+        task:
+          attributes:
+            title:
+              blank: can't be blank
   lists:
     index:
       eyebrow: Your workspace
@@ -120,7 +208,6 @@ en:
       revoke: Revoke
       revoke_named: "Revoke API token %{name}"
       confirm_revoke: Are you sure you want to revoke this token?
-  shared:
     pagination:
       label: Pagination
       previous: Previous

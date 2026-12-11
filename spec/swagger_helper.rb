@@ -30,17 +30,23 @@ RSpec.configure do |config|
             properties: {
               id: { type: :integer }, name: { type: :string },
               owner: { type: :object }, created_at: { type: :string, format: :date_time },
-              updated_at: { type: :string, format: :date_time }
+              updated_at: { type: :string, format: :date_time },
+              role: { type: :string }, url: { type: :string, format: :uri },
+              tasks_url: { type: :string, format: :uri }
             }
           },
           Task: {
             type: :object,
             required: %w[id title completed],
             properties: {
-              id: { type: :integer }, title: { type: :string }, notes: { type: :string, nullable: true },
+              id: { type: :integer }, list_id: { type: :integer }, title: { type: :string }, notes: { type: :string, nullable: true },
               due_on: { type: :string, format: :date, nullable: true },
               priority: { type: :string }, completed: { type: :boolean }, position: { type: :integer },
-              tags: { type: :array, items: { type: :object } }
+              completed_at: { type: :string, format: :date_time, nullable: true },
+              created_at: { type: :string, format: :date_time },
+              updated_at: { type: :string, format: :date_time },
+              tags: { type: :array, items: { type: :string } },
+              url: { type: :string, format: :uri }
             }
           },
           PaginatedLists: {
