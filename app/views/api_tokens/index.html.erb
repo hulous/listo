@@ -1,0 +1,60 @@
+<% content_for :title, t(".title") %>
+
+<h1><%= t(".title") %></h1>
+<p><%= t(".intro_html", docs: tag.code("/api/v1")) %></p>
+
+<% if flash[:api_token] %>
+  <div class="token-once" role="status">
+    <p><strong><%= t(".copy_now") %></strong></p>
+    <code id="new_api_token"><%= flash[:api_token] %></code>
+  </div>
+<% end %>
+
+<%= form_with model: @api_token, class: "form" do |form| %>
+  <%= render "shared/form_errors", record: @api_token %>
+  <div class="task-form__row">
+    <div class="field field--grow">
+      <%= form.label :name %>
+      <%= form.text_field :name, maxlength: 50, required: true, placeholder: t(".name_placeholder") %>
+    </div>
+  </div>
+  <div class="actions"><%= form.submit t(".create") %></div>
+<% end %>
+
+<% if @api_tokens.any? %>
+  <table class="members">
+    <thead>
+      <tr>
+        <th><%= ApiToken.human_attribute_name(:name) %></th>
+        <th><%= ApiToken.human_attribute_name(:created_at) %></th>
+        <th><%= ApiToken.human_attribute_name(:last_used_at) %></th>
+        <th><span class="visually-hidden"><%= t(".actions") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @api_tokens.each do |token| %>
+        <tr id="<%= dom_id(token) %>">
+          <td><%= token.name %></td>
+          <td><%= l(token.created_at, format: :short) %></td>
+          <td><%= token.last_used_at ? l(token.last_used_at, format: :short) : t(".never") %></td>
+          <td>
+            <%=
+              button_to(
+                t(".revoke"),
+                api_token_path(token),
+                method: :delete,
+                class: "button button--link",
+                "aria-label": t(".revoke_named", name: token.name),
+                form: {
+                  data: {
+                    turbo_confirm: t(".confirm_revoke")
+                  }
+                }
+              )
+            %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

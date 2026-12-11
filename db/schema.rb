@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_010339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_173459) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "api_tokens", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "token_digest", null: false
+    t.datetime "last_used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_api_tokens_on_user_id"
+    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 50", name: "api_tokens_name_length"
+  end
 
   create_table "list_memberships", force: :cascade do |t|
     t.bigint "list_id", null: false
@@ -21,6 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_010339) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["list_id", "user_id"], name: "index_list_memberships_on_list_id_and_user_id", unique: true
+    t.index ["user_id", "role"], name: "index_list_memberships_on_user_id_and_role"
     t.index ["user_id"], name: "index_list_memberships_on_user_id"
     t.check_constraint "role = ANY (ARRAY[0, 1])", name: "list_memberships_role_change"
   end
@@ -67,6 +80,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_010339) do
     t.datetime "updated_at", null: false
     t.integer "position", null: false
     t.virtual "searchable", type: :tsvector, as: "to_tsvector('simple'::regconfig, (((COALESCE(title, ''::character varying))::text || ' '::text) || COALESCE(notes, ''::text)))", stored: true
+    t.index ["due_on", "list_id"], name: "index_tasks_on_due_on_and_list_id_incomplete", where: "(completed = false)"
     t.index ["due_on"], name: "index_tasks_on_due_on_incomplete", where: "(completed = false)"
     t.index ["list_id", "position"], name: "index_tasks_on_list_id_and_position", unique: true
     t.index ["searchable"], name: "index_tasks_on_searchable", using: :gin
@@ -83,10 +97,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_010339) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "reminders_enabled", default: true, null: false
+    t.date "last_reminder_on"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "api_tokens", "users", on_delete: :cascade
   add_foreign_key "list_memberships", "lists", on_delete: :cascade
   add_foreign_key "list_memberships", "users", on_delete: :cascade
   add_foreign_key "lists", "users", column: "owner_id", on_delete: :cascade

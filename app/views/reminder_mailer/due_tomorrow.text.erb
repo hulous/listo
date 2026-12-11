@@ -1,0 +1,11 @@
+<%= t(".heading", date: l(@date, format: :long)) %>
+
+<% @tasks.group_by(&:list).each do |list, tasks| -%>
+<%= list.name %> (<%= list_url(list) %>)
+<% tasks.each do |task| -%>
+  - <%= task.title %><%= " (#{Task.human_attribute_name("priority.high")})" if task.high? %>
+<% end -%>
+
+<% end -%>
+<%= t(".why") %>
+<%= t(".unsubscribe") %>: <%= @unsubscribe_url %>

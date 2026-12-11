@@ -1,9 +1,20 @@
 require "rails_helper"
 
 RSpec.describe ListMembership, type: :model do
+  subject(:membership) { build(:list_membership) }
+
   let(:owner) { create(:user) }
   let(:member) { create(:user) }
   let(:list) { create(:list, owner: owner) }
+
+  describe "associations" do
+    it { is_expected.to belong_to(:list) }
+    it { is_expected.to belong_to(:user).optional }
+  end
+
+  describe "role" do
+    it { is_expected.to define_enum_for(:role).with_values(viewer: 0, editor: 1).with_default(:viewer) }
+  end
 
   it "finds a user by email when adding a membership" do
     membership = list.memberships.build(email: member.email)

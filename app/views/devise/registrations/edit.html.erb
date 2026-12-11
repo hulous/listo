@@ -1,0 +1,50 @@
+<h2><%= t(".title") %></h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="field">
+    <p><%= f.label :email %></p>
+    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  </div>
+
+  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+    <div><%= t(".pending_confirmation", email: resource.unconfirmed_email) %></div>
+  <% end %>
+
+  <div class="field">
+    <%= f.check_box :reminders_enabled %>
+    <%= f.label :reminders_enabled, t(".reminders_enabled") %>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password %> <i><%= t(".leave_blank") %></i></p>
+    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+    <% if @minimum_password_length %>
+      <p><em><%= t(".minimum_password_length", count: @minimum_password_length) %></em></p>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password_confirmation %></p>
+    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :current_password %> <i><%= t(".current_password_help") %></i></p>
+    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
+  </div>
+
+  <div class="actions">
+    <%= f.submit t(".update") %>
+  </div>
+<% end %>
+
+<h3><%= t(".cancel_title") %></h3>
+
+<div>
+  <%= t(".unhappy") %>
+  <%= button_to t(".cancel"), registration_path(resource_name), data: { confirm: t(".confirm_cancel"), turbo_confirm: t(".confirm_cancel") }, method: :delete %>
+</div>
+
+<%= link_to t(".back"), :back %>

@@ -1,0 +1,7 @@
+<% content_for :title, t(".title") %>
+
+<section class="welcome">
+  <h1><%= t(".title") %></h1>
+  <p><%= t(".explanation", email: @user.email) %></p>
+  <%= button_to t(".confirm"), unsubscribe_path(token: params[:token]), class: "button" %>
+</section>

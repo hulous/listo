@@ -1,0 +1,18 @@
+<h1><%= t(".heading", date: l(@date, format: :long)) %></h1>
+
+<% @tasks.group_by(&:list).each do |list, tasks| %>
+  <h2><%= link_to list.name, list_url(list) %></h2>
+  <ul>
+    <% tasks.each do |task| %>
+      <li>
+        <%= task.title %>
+        <% if task.high? %><strong>(<%= Task.human_attribute_name("priority.high") %>)</strong><% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p style="color: #6b7280; font-size: 12px;">
+  <%= t(".why") %>
+  <%= link_to t(".unsubscribe"), @unsubscribe_url %>
+</p>
