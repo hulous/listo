@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/hulous/listo/security/advisories/new
+    about: Please report security vulnerabilities privately.
+  - name: Usage and setup questions
+    url: https://github.com/hulous/listo/issues/new/choose
+    about: Search existing issues before opening a support request.
